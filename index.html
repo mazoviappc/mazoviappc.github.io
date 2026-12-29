@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mazovia Power Platform – historia meetupów</title>
+<meta name="claude:search" content="Archiwum wszystkich meetupów Mazovia Power Platform Community w Warszawie, od #1 w 2023 do #26 w 2026. Strona pokazuje oś czasu spotkań z miejscem, sponsorem, prelegentami i tematami, ranking najczęstszych prelegentów, tematów i gospodarzy oraz wykres zapisów. Granatowo-turkusowa szata graficzna społeczności z maskotką Mazovikiem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>[hidden]{display:none !important}
+
+:root{color-scheme:dark;--bg:#0A1440;--bg2:#13236A;--card:#0E1C55;--line:#2C4596;--ink:#F4F7FB;--soft:#C9D7F2;--mute:#93A9D6;--cy:#2FD4F0;--ye:#FFD60A;--li:#B8F02A;--gr:#2E9E4A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:132px;scroll-behavior:smooth}
+html{background:#0A1440}
+body{margin:0;background:linear-gradient(170deg,#0A1440 0%,#13236A 30%,#1a2170 60%,#0A1440 100%);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;margin:0;line-height:1.08}
+h2{font-size:clamp(28px,4vw,44px);font-weight:800;font-style:italic}
+a{color:var(--cy)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.glass{background:var(--card);border:2px solid rgba(47,212,240,.55);border-radius:20px;box-shadow:0 0 24px rgba(47,212,240,.15)}
+.swoosh{width:140px;height:6px;border-radius:6px;background:var(--ye);margin:14px 0 28px}
+section.band{padding:64px 0}
+
+/* premium tech overrides */
+:root{--bg:#070E2E;--card:rgba(255,255,255,.035);--bd:rgba(148,170,230,.14);--bd2:rgba(148,170,230,.24);--line:rgba(148,170,230,.16);--soft:#B9C6E4;--mute:#8396C2}
+html{background:#070E2E}
+body{background:#070E2E !important;-webkit-font-smoothing:antialiased}
+h2{font:700 clamp(24px,3vw,32px)/1.15 Montserrat,sans-serif !important;font-style:normal !important;letter-spacing:-.015em}
+.swoosh{display:none}
+section.band{padding:56px 0;border-top:1px solid var(--bd)}
+section.band h2+.swoosh+*{margin-top:0}
+section.band h2{margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:720px;font-size:15px}
+.glass{background:var(--card) !important;border:1px solid var(--bd) !important;border-radius:14px !important;box-shadow:none !important;transition:border-color .2s,background .2s}
+.glass:hover{border-color:var(--bd2) !important}
+
+/* section color zones */
+section.band{position:relative;isolation:isolate}
+section.band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#prelegenci{--acc:#2FD4F0}
+#prelegenci::before{background:radial-gradient(60% 80% at 0% 0%,rgba(47,212,240,.16),transparent 70%),linear-gradient(180deg,#0a1a45,#08143a)}
+#tematy{--acc:#A78BFA}
+#tematy::before{background:radial-gradient(55% 70% at 100% 0%,rgba(167,139,250,.22),transparent 70%),linear-gradient(180deg,#160f45,#110c3a)}
+#gospodarze{--acc:#FFD60A}
+#gospodarze::before{background:radial-gradient(55% 70% at 0% 100%,rgba(255,214,10,.12),transparent 70%),linear-gradient(180deg,#0b1030,#0d1236)}
+#frekwencja{--acc:#B8F02A}
+#frekwencja::before{background:radial-gradient(55% 80% at 100% 100%,rgba(184,240,42,.12),transparent 70%),linear-gradient(180deg,#061a33,#05162d)}
+#wydarzenia{--acc:#60A5FA}
+#wydarzenia::before{background:radial-gradient(50% 40% at 50% 0%,rgba(96,165,250,.18),transparent 70%),linear-gradient(180deg,#0a1440,#070E2E)}
+.zone{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:12px;padding:4px 12px 4px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+.zone::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+section.band .bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 55%,#3B82F6),var(--acc))}
+#tematy .topic li b{color:var(--acc)}
+#tematy .glass:hover,#gospodarze a.host:hover{border-color:color-mix(in srgb,var(--acc) 60%,transparent) !important}
+#gospodarze a.host:hover h3{color:var(--acc)}
+#prelegenci .rank li:first-child .n{color:var(--acc)}
+#wydarzenia .cap .k b{background:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar-top{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(7,14,46,.82);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--bd)}
+.bar-top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;min-height:84px;padding-block:10px}
+.hdr-cta{display:flex;gap:8px;flex:none;margin-left:auto}
+.cta.greensm{background:linear-gradient(90deg,#34D399,#22C55E);color:#04210f;box-shadow:0 8px 24px -10px rgba(34,197,94,.6)}.cta.greensm:hover{background:#6EE7B7}@media(max-width:1060px){.hdr-cta .greensm{display:none}}
+.cta.goldsm{background:linear-gradient(90deg,#FFE066,#FFD60A);color:#14102e;box-shadow:0 8px 24px -10px rgba(255,214,10,.6)}.cta.goldsm:hover{background:#FFE58a}
+.bar-top nav a.gold-l{display:none}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:700 18px/1.15 Montserrat,sans-serif;flex:none}
+.brand img{width:180px;height:180px;border-radius:50%;transition:width .25s,height .25s;filter:drop-shadow(0 8px 24px rgba(47,212,240,.25))}
+.bar-top.sm .brand img{width:56px;height:56px}
+.brand{transition:font-size .25s}.bar-top:not(.sm) .brand{font-size:26px}.bar-top:not(.sm) .brand small{font-size:16px}
+.brand small{display:block;font:500 13.5px Inter,sans-serif;color:var(--soft);margin-top:2px}
+.bar-top nav{display:flex;gap:2px;overflow-x:auto;flex:1;justify-content:center}
+.bar-top nav a{flex:none;color:var(--soft);text-decoration:none;font-size:13px;font-weight:500;padding:6px 10px;border-radius:7px}
+.bar-top nav a.gold-l.x{color:#FFD60A;border:1px solid rgba(255,214,10,.45);background:rgba(255,214,10,.08);margin-left:6px}.bar-top nav a.gold-l:hover{background:rgba(255,214,10,.16);color:#FFE066}
+.bar-top nav a:hover,.bar-top nav a:focus-visible{color:var(--ink);background:rgba(255,255,255,.06);outline:none}
+.cta{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:var(--cy);color:#06102e;font-weight:600;font-size:14px;text-decoration:none}
+.cta:hover{background:#6fe3f6}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--bd2)}
+.cta.ghost:hover{border-color:var(--cy);background:transparent}
+.bar-top nav{order:3;flex-basis:100%;justify-content:flex-start;margin:0 -10px;border-top:1px solid var(--bd);padding-top:6px}@media(max-width:700px){.hdr-cta .goldsm{display:none}.bar-top nav a.gold-l{display:inline-block;color:#FFD60A}}@media(max-width:560px){.bar-top .cta{font-size:12px;padding:8px 10px;max-width:150px;text-align:center;line-height:1.2}.brand{font-size:14px;flex:1;min-width:0}.brand>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.brand img{width:38px;height:38px}.brand small{display:none}.bar-top .wrap{gap:10px}}
+.hero{padding:52px 0 24px;position:relative}
+.hero::before{content:"";position:absolute;inset:-64px 0 auto;height:620px;background:radial-gradient(60% 60% at 20% 0%,rgba(47,212,240,.16),transparent 70%),radial-gradient(50% 50% at 90% 10%,rgba(59,130,246,.16),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);border:1px solid var(--bd2);border-radius:999px;padding:5px 12px 5px 6px;background:rgba(255,255,255,.03)}
+.hero .tag i{width:8px;height:8px;border-radius:50%;background:var(--li);box-shadow:0 0 0 3px rgba(184,240,42,.18);margin-left:6px}
+.hero h1{font:700 clamp(32px,5vw,52px)/1.06 Montserrat,sans-serif;letter-spacing:-.02em;max-width:880px;margin:0}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--cy),#7aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(16px,1.8vw,19px);color:var(--soft);max-width:780px;margin:18px 0 0}.hero .lead strong{color:var(--ink);font-weight:700;white-space:nowrap}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.shot{margin-top:52px;border-radius:18px;overflow:hidden;border:1px solid var(--bd2);box-shadow:0 30px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(47,212,240,.08)}
+.shot img{display:block;width:100%;height:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border:1px solid var(--bd);border-radius:16px;background:rgba(255,255,255,.025)}
+.kpi{padding:20px 22px;border-left:1px solid var(--bd)}
+.kpi:nth-child(4n+1){border-left:0}.kpi:nth-child(n+5){border-top:1px solid var(--bd)}
+.kpi b{display:block;font:700 clamp(26px,3.2vw,36px)/1 Montserrat,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.kpi span{display:block;margin-top:8px;color:var(--mute);font-size:13px;line-height:1.35}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi,.kpi:nth-child(4n+1){border-left:0;border-top:1px solid var(--bd)}.kpi:nth-child(-n+2){border-top:0}.kpi:nth-child(even){border-left:1px solid var(--bd)}}
+</style>
+<div class="bar-top" id="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/mazovia.png" alt=""><span>Mazovia Power Platform<small>Community · Warszawa</small></span></a>
+  <nav aria-label="Sekcje"><a href="#prelegenci">Prelegenci</a><a href="#tematy">Tematy</a><a href="#gospodarze">Partnerzy</a><a href="#frekwencja">Frekwencja</a><a href="#wydarzenia">Wydarzenia</a><a href="#dla-prelegentow">Dla prelegentów</a><a href="#partner" class="gold-l">Zostań Partnerem</a></nav>
+  <div class="hdr-cta"><a class="cta goldsm" href="#partner">Zostań Partnerem</a><a class="cta greensm" href="#dla-prelegentow">Zgłoś sesję</a><a class="cta" href="https://www.linkedin.com/company/mazovia-power-platform/">Obserwuj nas, żeby nie przegapić</a></div>
+</div></div>
+<header class="hero" id="top"><div class="wrap">
+  <h1>Trzy lata społeczności Power Platform na Mazowszu: <span>26 meetupów, 41 prelegentów</span></h1>
+  <p class="lead">Łączy nas technologia i chęć dzielenia się tym, czego nie ma w dokumentacji: doświadczeniem z prawdziwych wdrożeń Power Platform, Dynamics 365 i AI. Dla jednych to rozwój i kolejny krok na ścieżce zawodowej, dla firm dostęp do wiedzy i ludzi, którzy tę technologię tworzą. <strong>Razem możemy więcej.</strong></p>
+  <div class="acts"><a class="cta" href="#wydarzenia">Przeglądaj wydarzenia</a><a class="cta ghost" href="https://luma.com/MSC_Poland">Kalendarz na Lumie</a></div>
+  <div class="shot"><img src="img/banner2.jpg" alt="Mazovia Power Platform Community: panorama Warszawy nocą i maskotka Mazovik"></div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rank li{display:grid;grid-template-columns:30px 52px minmax(0,1fr);gap:12px;align-items:center}
+.rank .n{font:600 15px Inter,sans-serif;color:var(--mute);text-align:center}
+.rank li:first-child .n{color:var(--cy)}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(148,170,230,.3);background:var(--bg2);display:grid;place-items:center;font:700 17px Montserrat,sans-serif;color:var(--cy)}
+.rank .who{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.rank .who a{color:var(--ink);text-decoration:none}.rank .who a:hover{color:var(--cy)}
+.rank .who em{font-style:normal;color:var(--ink);font-weight:600;font-size:14px}
+.bar{height:4px;border-radius:4px;background:rgba(148,170,230,.14);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3B82F6,var(--cy))}
+.rank small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.sp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-bottom:22px}
+.sp-head .sub{margin-bottom:0}
+.sp-side{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.sp-tot{display:flex;gap:22px}
+.sp-tot div{display:flex;flex-direction:column;line-height:1.1}
+.sp-tot b{font:800 34px Montserrat,sans-serif;color:var(--cy);letter-spacing:-.02em}
+.sp-tot span{font-size:13px;color:var(--mute);margin-top:4px}
+.cta.sp-join{font-size:16px;font-weight:700;padding:14px 22px;border-radius:12px;box-shadow:0 10px 26px -12px rgba(47,212,240,.7)}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.pc{font:inherit;cursor:pointer;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:20px 12px 16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--bd);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.pc:hover{transform:translateY(-3px);border-color:var(--cy)}
+.pc .ph{position:relative;margin-bottom:8px}
+.pc .ph img,.pc .ph .big{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid rgba(148,170,230,.3);display:grid;place-items:center;background:#13236A;color:var(--cy);font:700 28px Montserrat,sans-serif}
+.pc.top .ph img,.pc.top .ph .big{border-color:var(--cy)}
+.cnt{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 8px;border-radius:999px;background:linear-gradient(90deg,#3B82F6,var(--cy));color:#04122e;font:800 13.5px Montserrat,sans-serif;box-shadow:0 0 0 3px #0a1136}
+.pc .cnt{position:absolute;top:-4px;right:-12px}
+.pc b{font:700 15px/1.25 Montserrat,sans-serif}
+.pc small{color:var(--soft);font-size:12.5px;line-height:1.35}
+.pc i{font-style:normal;color:var(--mute);font-size:12.5px;margin-top:2px}
+.pleg{display:flex;align-items:center;gap:12px;margin:22px 0 0;color:var(--soft);font-size:14.5px}
+.pleg .cnt{flex:none;box-shadow:none}
+@media(max-width:560px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}.pc .ph img,.pc .ph .big{width:76px;height:76px}}
+.once{padding:22px 24px}
+.once h3{font-size:20px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--bd);font-size:14px;color:var(--ink);text-decoration:none}
+.chip img,.chip .mini{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+.chip .mini{display:grid;place-items:center;background:#13236A;color:var(--cy);font:700 11px Montserrat,sans-serif}
+.chip:hover{border-color:var(--cy)}
+</style>
+<section class="band" id="prelegenci"><div class="wrap">
+  <span class="zone">Ludzie</span>
+  <div class="sp-head"><div><h2>Prelegenci Mazovii</h2><p class="sub">Wszyscy, którzy stanęli na naszej scenie. Od najczęściej występujących.</p></div>
+    <div class="sp-side"><div class="sp-tot" id="spTot"></div><a class="cta sp-join" href="#dla-prelegentow">Zostań prelegentem <span aria-hidden="true">→</span></a></div></div>
+  <div class="ppl" id="spAll"></div>
+  <p class="pleg"><span class="cnt">×5</span>Liczba w rogu zdjęcia to liczba wystąpień na meetupach Mazovii. Kliknij osobę, aby zobaczyć jej sesje i profil na LinkedIn.</p>
+</div></section>
+
+<style>
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.topic{padding:18px 20px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;width:100%;display:block;transition:transform .2s,border-color .2s}.topic:hover{transform:translateY(-3px);border-color:#A78BFA}.topic:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.topic .more{display:block;margin-top:12px;font-size:13.5px;color:var(--soft)}.topic:hover .more{color:var(--ink)}
+.topic .hd{display:flex;align-items:center;gap:12px}.topic .hd h3{flex:1}
+.ti{display:flex;gap:6px;flex:none}.ti img{width:34px;height:34px;object-fit:contain}
+.topic h3{font-size:17px;font-weight:700}
+.topic .cnt{font:600 14px Inter,sans-serif;color:var(--soft);background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:999px;padding:3px 10px}
+.topic ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:14px;line-height:1.45}
+.topic li{margin-bottom:4px}
+.topic li b{color:var(--cy);font-weight:600;font-size:13px}
+
+</style>
+<section class="band" id="tematy"><div class="wrap">
+  <span class="zone">Wiedza</span>
+  <h2>Najczęstsze tematy</h2>
+  <p class="sub">Każda sesja ze znanym tytułem dostała od 1 do 3 tagów. Licznik to liczba sesji z danym tematem (sesja wspólna liczy się raz). Kliknij temat, aby zobaczyć jego sesje.</p>
+  <div class="topics" id="topics"></div>
+</div></section>
+
+<style>
+.hosts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.hosts>.host{flex:0 0 calc((100% - 32px)/3);min-width:0}
+@media(max-width:900px){.hosts>.host{flex-basis:calc((100% - 16px)/2)}}@media(max-width:560px){.hosts>.host{flex-basis:100%}}
+.host{display:flex;flex-direction:column;gap:16px;padding:16px;color:var(--ink);text-decoration:none}
+a.host:hover{border-color:var(--cy) !important}
+a.host:hover h3{color:var(--cy)}
+.host .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.host .li{font-size:12px;color:var(--mute)}
+.host .lg{width:100%;height:170px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.host .lg img{max-width:80%;max-height:118px;width:auto;height:auto;object-fit:contain}
+.host .lg.tr{background:rgba(255,255,255,.03);border:1px solid var(--bd)}.host .lg img[src$='teams.png'],.host .lg img[src$='7n.svg']{max-height:96px}
+.hostpill .lg.tr{background:rgba(7,14,46,.82);backdrop-filter:blur(6px)}.prt .lg.tr{background:rgba(255,255,255,.04)}.place .lg.tr{background:rgba(255,255,255,.04)}
+.lg.dk-epam{background:#13213c !important}.lg.dk-lingaro{background:#191c40 !important}.lg.dk-carlsberg{background:#0a0837 !important}
+.host .lg.dk{background:#161f45}
+.host .lg img[src$='netwise.png']{max-width:52%}.host .lg img[src$='lingaro.png'],.host .lg img[src$='carlsberg.png']{height:140px;max-height:140px;max-width:92%}
+.host .lg.tx{background:rgba(255,255,255,.06);color:var(--cy);font:700 30px Montserrat,sans-serif;text-align:center;padding:10px}
+.host b{font:700 24px/1 Montserrat,sans-serif;color:var(--ink)}
+.host h3{font-size:17px;margin:0 0 4px;font-weight:700}
+.host small{color:var(--mute);font-size:13px;display:block}
+</style>
+<section class="band" id="gospodarze"><div class="wrap">
+  <span class="zone">Gospodarze i sponsorzy</span>
+  <h2>Partnerzy wydarzeń</h2><p class="sub">Firmy, które otworzyły dla społeczności swoje biura lub wsparły spotkanie.</p>
+  <div class="hosts" id="hosts"></div>
+</div></section>
+
+<style>
+.chart{padding:24px 20px 16px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:240px;border-bottom:1px solid var(--line);padding-top:24px}
+.grp{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%}
+.col{flex:1;max-width:30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.col i{display:block;width:100%;max-width:30px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--cy),#2563eb)}
+.col.li i{background:linear-gradient(180deg,#8ea4d8,#4b5f97)}
+.col.top i{background:linear-gradient(180deg,var(--ye),#e0a800)}
+.col span{font:500 11px Inter,sans-serif;color:var(--mute);margin-bottom:4px}
+.xl{display:flex;gap:6px;margin-top:6px}.xl span{flex:1;text-align:center;font-size:12px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+@media(max-width:600px){.col span{font-size:10px}.xl span{font-size:10px}.cols{gap:3px}.xl{gap:3px}}
+</style>
+<section class="band" id="frekwencja"><div class="wrap">
+  <span class="zone">Społeczność</span>
+  <h2>Rekord: 61 osób na wspólnym meetupie z Lingaro</h2><p class="sub">Dla każdej edycji: zainteresowani na LinkedIn i zapisani na Lumie. Gdy są oba źródła, słupki stoją obok siebie.</p>
+  <div class="chart glass">
+    <div class="cols" id="cols"></div>
+    <div class="xl" id="xl"></div>
+    <div class="legend"><span><i style="background:#8ea4d8"></i>Zainteresowani na LinkedIn</span><span><i style="background:var(--cy)"></i>Zapisani na Lumie</span><span><i style="background:var(--ye)"></i>Rekord</span><span>Brak słupka = brak danych</span></div>
+  </div>
+</div></section>
+
+<style>
+.year{font:700 15px Inter,sans-serif;color:var(--soft);margin:40px 0 16px;display:flex;align-items:center;gap:14px}
+.year::after{content:"";flex:1;height:1px;background:var(--bd)}
+.year small{font-weight:500;color:var(--mute)}
+.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+@media(max-width:900px){.evs{grid-template-columns:minmax(0,1fr)}}
+.ev{display:flex;flex-direction:column;overflow:hidden;padding:0 !important}
+.ev.wide{grid-column:1/-1}
+.media{position:relative;aspect-ratio:16/9;background:radial-gradient(80% 90% at 30% 20%,#1d3a9a,#0b1240);overflow:hidden}
+.ev.wide .media{aspect-ratio:21/9}
+.media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .4s}
+.ev:hover .media>img{transform:scale(1.02)}
+.media.gfx>img{object-fit:contain;background:#0b1240}
+.media .ph{position:absolute;inset:0;display:grid;place-items:center}.media .ph img{width:110px;opacity:.9}
+.media::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(180deg,transparent,rgba(5,9,30,.92));pointer-events:none}
+.cap{position:absolute;left:20px;right:20px;bottom:16px;z-index:1}
+.cap .k{display:inline-flex;gap:8px;align-items:center;font:600 13px Inter,sans-serif;color:#fff}
+.cap .k b{background:var(--cy);color:#06102e;border-radius:6px;padding:3px 8px}
+.cap h3{font:700 clamp(20px,2.4vw,26px)/1.15 Montserrat,sans-serif;color:#fff;margin-top:8px;letter-spacing:-.01em}
+.hostpill{position:absolute;top:14px;right:14px;z-index:1;display:flex;gap:6px}
+.hostpill .lg{width:92px;height:44px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);overflow:hidden}
+.hostpill .lg img{max-width:84%;max-height:70%;object-fit:contain}
+.hostpill .lg:has(img[src$='7n.svg']){width:84px;height:84px;border-radius:50%;background:rgba(7,14,46,.9)}.hostpill .lg img[src$='7n.svg']{max-width:92%;max-height:92%;width:92%;height:92%}
+.hostpill .lg.tx{background:rgba(7,14,46,.85);color:var(--cy);font:700 12px Montserrat,sans-serif;text-align:center;padding:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--bd)}
+.stats div{padding:14px 18px;border-left:1px solid var(--bd)}.stats div:first-child{border-left:0}
+.stats b{display:block;font:700 26px/1 Montserrat,sans-serif;color:var(--ink)}
+.stats span{display:block;font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.3}
+.stats .na b{color:var(--mute)}
+.evb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:16px;flex:1}
+.lbl{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.prt{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--bd);color:var(--ink);text-decoration:none}
+a.prt:hover{border-color:var(--cy)}
+.prt .lg{width:72px;height:44px;border-radius:8px;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
+.prt .lg img{max-width:86%;max-height:74%;object-fit:contain}
+.prt .lg.tx{background:rgba(255,255,255,.06);color:var(--cy);font:700 11px Montserrat,sans-serif;text-align:center;padding:4px}
+.prt div{font-size:13px;color:var(--mute);line-height:1.35}.prt div b{display:block;color:var(--ink);font-size:14px}
+.prt i{font-style:normal;font-size:11px;font-weight:600;color:var(--cy);display:block}
+.ses{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ses li{display:flex;gap:12px;align-items:flex-start}
+.ses .avs{display:flex;flex:none;padding-right:10px}
+.ses .avs img,.ses .avs .av{width:40px;height:40px;font-size:12px;margin-right:-10px;border:2px solid #0b1436}
+.ses .t{font-weight:600;line-height:1.35}
+.ses .p{font-size:13.5px;color:var(--mute);margin-top:2px}
+.ses .p a,.ses .p .spb{color:var(--cy);text-decoration:none}.ses .p .spb:hover{text-decoration:underline}
+button.spb{all:unset;cursor:pointer;display:inline}button.spb:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:4px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto}
+.foot a{font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--bd2);color:var(--ink);text-decoration:none}.foot a:hover{border-color:var(--cy);color:var(--cy)}
+.foot .note{font-size:13px;color:var(--mute);margin-right:auto}
+.gal{display:flex;gap:8px;flex-wrap:wrap}.gal button{padding:0;border:1px solid var(--bd2);border-radius:8px;overflow:hidden;cursor:zoom-in;background:none;width:84px;height:56px}.gal button:hover,.gal button:focus-visible{border-color:var(--cy);outline:none}.gal img{width:100%;height:100%;object-fit:cover;display:block}
+dialog#spd{border:1px solid var(--bd);padding:0;border-radius:20px;background:#0c1440;color:var(--ink);width:min(640px,94vw);max-height:90vh;overflow:auto;box-shadow:0 40px 120px -30px #000}
+dialog#spd::backdrop{background:rgba(5,10,35,.82)}
+dialog#spd .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:var(--cy);color:#04122e;font:800 22px Montserrat,sans-serif;cursor:pointer;z-index:1}
+.spd-h{display:flex;gap:18px;align-items:center;padding:26px 26px 20px}
+.spd-h img,.spd-h .big{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--cy);display:grid;place-items:center;background:#13236A;color:var(--cy);font:700 30px Montserrat,sans-serif}
+.spd-h h3{margin:0;font:800 24px/1.15 Montserrat,sans-serif}
+.spd-h p{margin:5px 0 0;color:var(--soft);font-size:14.5px}
+.spd-h .n{margin-top:8px;color:var(--cy);font-weight:700;font-size:14px}
+.spd-l{list-style:none;margin:0;padding:0 26px;display:grid;gap:10px}
+.spd-l li{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--bd)}
+.spd-l .m{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.spd-l .m a{font:800 13px Montserrat,sans-serif;color:#04122e;background:linear-gradient(90deg,#3B82F6,var(--cy));padding:3px 9px;border-radius:999px;text-decoration:none}
+.spd-l .t{margin-top:7px;font:700 16px/1.3 Montserrat,sans-serif}
+.spd-l .w{margin-top:5px;font-size:13.5px;color:var(--soft)}
+.spd-f{padding:20px 26px 26px}.spd-f:empty{padding:0 0 26px}
+.spd-h.tph .ti img{width:52px;height:52px}.spd-l .w .spb{color:var(--cy)}.spd-l .w .spb:hover{text-decoration:underline}
+.spd-f .cta{display:inline-flex;font-size:15.5px;padding:13px 20px}
+@media(max-width:520px){.spd-h{flex-direction:column;align-items:flex-start;padding:22px 18px 16px}.spd-l{padding:0 18px}.spd-f{padding:18px}}
+dialog#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}dialog#lb::backdrop{background:rgba(5,10,35,.88)}dialog#lb img{display:block;max-width:94vw;max-height:88vh;border-radius:12px}dialog#lb .nav{top:50%;right:auto;transform:translateY(-50%);width:52px;height:52px;background:rgba(10,20,64,.78);color:#fff;border:1px solid rgba(255,255,255,.35);font-size:34px;line-height:1;padding-bottom:6px}dialog#lb .nav.prev{left:10px}dialog#lb .nav.next{left:auto;right:10px}dialog#lb .nav:hover{background:var(--cy);color:#04122e}dialog#lb .nav[hidden],dialog#lb .cnt2[hidden]{display:none}dialog#lb .cnt2{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(10,20,64,.78);color:#fff;font:600 13px Inter,sans-serif}dialog#lb button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cy);color:#04122e;font:800 22px Montserrat,sans-serif;cursor:pointer}
+.missing{margin-top:20px;padding:14px 18px;border:1px dashed var(--bd2);border-radius:12px;color:var(--mute);font-size:14px}
+.pitch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:28px;margin:8px 0 8px;border-radius:18px;background:linear-gradient(120deg,rgba(47,212,240,.12),rgba(59,130,246,.10) 50%,rgba(255,214,10,.06));border:1px solid rgba(47,212,240,.3)}
+.pitch h3{font:700 clamp(22px,2.6vw,28px)/1.15 Montserrat,sans-serif}
+.pitch p{color:var(--soft);margin:10px 0 18px}
+.pitch ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pitch li{padding:14px 16px;border-radius:12px;background:rgba(7,14,46,.55);border:1px solid var(--bd)}
+.pitch li b{display:block;font:700 26px/1 Montserrat,sans-serif}
+.pitch li span{font-size:12.5px;color:var(--mute)}
+@media(max-width:800px){.pitch{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.media,.ev.wide .media{aspect-ratio:4/3}.stats div{padding:12px}.stats b{font-size:22px}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.filters input{flex:1 1 260px;font:16px Inter,sans-serif;padding:12px 16px;border-radius:10px;border:1px solid var(--bd2);background:rgba(255,255,255,.04);color:var(--ink)}
+.filters input:focus{outline:2px solid var(--cy)}
+</style>
+<section class="band" id="wydarzenia"><div class="wrap">
+  <span class="zone">Archiwum</span>
+  <h2>Podsumowania wydarzeń</h2><p class="sub">Każdy meetup w skrócie: zdjęcie, frekwencja, gospodarz, sponsor i sesje. Od najnowszych.</p>
+  <div class="filters"><input id="q" type="search" placeholder="Szukaj: prelegent, temat, firma…" aria-label="Szukaj w wydarzeniach"></div>
+  <p class="missing" id="nores" hidden></p>
+  <div id="evs"></div>
+  <p class="missing" id="missing"></p>
+  <dialog id="spd" aria-labelledby="spdName"><button type="button" class="x" aria-label="Zamknij">×</button><div id="spdBody"></div></dialog>
+  <dialog id="lb" aria-label="Zdjęcie"><img alt=""><button type="button" class="x" aria-label="Zamknij">×</button><button type="button" class="nav prev" aria-label="Poprzednie zdjęcie">‹</button><button type="button" class="nav next" aria-label="Następne zdjęcie">›</button><span class="cnt2"></span></dialog>
+</div></section>
+
+<style>
+#dla-prelegentow{--acc:#34D399}
+#dla-prelegentow::before{background:radial-gradient(55% 70% at 100% 0%,rgba(52,211,153,.16),transparent 70%),linear-gradient(180deg,#07203a,#061a30)}
+.sp-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:32px}
+@media(max-width:900px){.sp-intro{grid-template-columns:minmax(0,1fr)}}
+.sp-intro p{color:var(--soft);margin:0 0 14px;font-size:16px}
+.sp-box{padding:22px}
+.sp-box h3{font-size:16px;margin-bottom:12px}
+.sp-box ul{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px;line-height:1.55}
+.sp-box li{margin-bottom:6px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:st}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps>li{counter-increment:st;padding:22px 22px 20px;position:relative;overflow:hidden;border-top:2px solid color-mix(in srgb,var(--acc) 55%,transparent) !important;transition:transform .2s,background .2s}
+.steps>li::after{content:counter(st,decimal-leading-zero);position:absolute;right:10px;top:-14px;font:800 84px/1 Montserrat,sans-serif;color:color-mix(in srgb,var(--acc) 10%,transparent);pointer-events:none}
+.steps>li:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--acc) 6%,transparent) !important}
+.steps>li::before{content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;margin-bottom:14px;background:linear-gradient(135deg,#34D399,#B8F02A);color:#06241a;font:800 15px Montserrat,sans-serif}
+.steps h3{font-size:17.5px;margin-bottom:10px;position:relative}
+.steps ul{margin:0;padding:0;list-style:none;color:var(--soft);font-size:14.5px;line-height:1.5;position:relative}
+.steps li li{margin-bottom:6px;padding:0 0 0 22px;counter-increment:none;position:relative}
+.steps li li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.sp-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:28px;padding:clamp(24px,3.5vw,40px);border-radius:22px;background:linear-gradient(120deg,#B8F02A,#34D399 55%,#10B981);box-shadow:0 30px 80px -30px rgba(52,211,153,.55);position:relative;overflow:hidden}
+.sp-cta::before{content:"";position:absolute;right:-60px;top:-90px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.sp-cta::after{content:"";position:absolute;right:140px;bottom:-110px;width:200px;height:200px;border-radius:50%;background:rgba(10,20,64,.12);pointer-events:none}
+.sp-cta>div,.sp-cta>a{position:relative;z-index:1}
+.sp-cta h3{font:800 clamp(22px,2.6vw,30px)/1.15 Montserrat,sans-serif;color:#04231a;margin-bottom:8px}
+.sp-cta p{margin:0;color:#0b3326;max-width:620px;font-size:16.5px;font-weight:500}
+.cta.navy{background:#0A1440;color:#fff;font-size:18px;font-weight:700;padding:20px 34px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(10,20,64,.75)}.cta.navy:hover{background:#13236A}.cta.navy::after{content:"→";margin-left:4px}
+</style>
+<section class="band" id="dla-prelegentow"><div class="wrap">
+  <span class="zone">Scena</span>
+  <h2>Dla prelegentów: jak przygotować dobrą sesję</h2>
+  <p class="sub">Nie musisz być MVP ani mieć doświadczenia scenicznego. Najlepiej oceniane sesje to te z prawdziwych projektów.</p>
+  <div class="sp-intro">
+    <div>
+      <p>Na meetupie są zwykle dwie sesje, czasem jedna dłuższa i dwie krótsze. Sala to praktycy: developerzy, konsultanci, architekci i osoby z biznesu, które same budują aplikacje. Docenią konkret, demo i szczerą historię o tym, co nie zadziałało.</p>
+      <p>Dobry temat odpowiada na jedno pytanie, które ktoś na sali ma dziś w projekcie. Case study, wzorzec, porównanie podejść, nowa funkcja sprawdzona w praktyce albo błąd, który kosztował was tydzień.</p>
+    </div>
+    <div class="sp-box glass"><h3>Tematy, które działają</h3><ul>
+      <li>Case study z liczbami: problem, rozwiązanie, efekt</li>
+      <li>„Zrobiłem to na 3 sposoby, oto który wybrałem i dlaczego”</li>
+      <li>Governance, ALM i bezpieczeństwo z życia, nie z dokumentacji</li>
+      <li>Copilot Studio i agenci AI w realnym procesie</li>
+      <li>Integracje, Dataverse, Power Automate na dużej skali</li>
+      <li>Krótkie 10–15 minut „jeden trik, jeden problem”</li>
+    </ul></div>
+  </div>
+  <ol class="steps">
+    <li class="glass"><h3>Zacznij od jednego zdania</h3><ul><li>Dla kogo jest sesja i co uczestnik wyniesie z sali</li><li>Tytuł obiecuje konkret, nie ogólnik</li><li>Abstrakt 3–4 zdania i krótkie bio ze zdjęciem</li></ul></li>
+    <li class="glass"><h3>Zbuduj szkielet</h3><ul><li>Problem → kontekst → rozwiązanie → demo → wnioski</li><li>Najwyżej 3 główne myśli</li><li>Mniej tekstu na slajdach, więcej zrzutów i schematów</li></ul></li>
+    <li class="glass"><h3>Przygotuj demo, które nie zawiedzie</h3><ul><li>Osobne środowisko i dane testowe bez danych klientów</li><li>Nagranie zapasowe każdego kroku demo</li><li>Ukryj powiadomienia, zwiększ powiększenie ekranu</li></ul></li>
+    <li class="glass"><h3>Przetestuj na żywo</h3><ul><li>Próba z zegarkiem w ręku, zostaw 10 minut na pytania</li><li>Opowiedz sesję komuś spoza projektu</li><li>Wyślij organizatorom slajdy i wymagania techniczne</li></ul></li>
+    <li class="glass"><h3>Bądź wcześniej</h3><ul><li>Sprawdź HDMI lub USB-C, dźwięk i Wi-Fi gospodarza</li><li>Hotspot w telefonie jako plan B</li><li>Woda, pilot do slajdów, ładowarka</li></ul></li>
+    <li class="glass"><h3>Zbierz efekty</h3><ul><li>Udostępnij slajdy i repozytorium</li><li>Post na LinkedIn z oznaczeniem Mazovii</li><li>Zapytaj o feedback i wróć z kolejnym tematem</li></ul></li>
+  </ol>
+  <div class="sp-cta"><div><h3>Masz temat albo dopiero pomysł?</h3><p>Napisz do nas. Pomożemy dopracować tytuł i abstrakt, a pierwszą próbę możesz zrobić z organizatorami.</p></div><a class="cta navy" href="https://www.linkedin.com/company/mazovia-power-platform/">Zgłoś swoją sesję</a></div>
+</div></section>
+
+<style>
+#partner{--acc:#FFD60A}
+#partner::before{background:radial-gradient(55% 70% at 100% 0%,rgba(255,214,10,.13),transparent 70%),linear-gradient(180deg,#0a1136,#080d2b)}
+#partner h2 em{font-style:normal;color:#FFD60A}
+.pp-hook{margin:30px 0 4px;padding:26px 28px;border-radius:18px;border:1px solid rgba(255,214,10,.35);background:linear-gradient(120deg,rgba(255,214,10,.10),rgba(255,214,10,.02) 60%);display:flex;align-items:center;justify-content:space-between;gap:20px 36px;flex-wrap:wrap}
+.pp-hook .q{margin:0;font:700 clamp(20px,2.3vw,27px)/1.25 Montserrat,sans-serif;color:var(--ink);flex:1 1 420px;text-wrap:balance}
+.pp-hook .q em{font-style:normal;color:#FFD60A}
+.pp-hook .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;flex:1 1 300px;max-width:440px}
+.pp-hook .chips li{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,214,10,.4);color:#FFE680;font-weight:600;font-size:14px;background:rgba(255,214,10,.06)}
+.pp-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--bd);border-radius:16px;overflow:hidden}
+.pp-stats li{background:#0b1338;padding:18px 20px}
+.pp-stats b{display:block;font:700 32px/1 Montserrat,sans-serif;color:#FFD60A;letter-spacing:-.02em}
+.pp-stats span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+#partner .steps>li::before{background:linear-gradient(135deg,#FFE066,#FFD60A);color:#14102e}
+#partner .steps p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5;position:relative}
+.sp-cta.gold{background:linear-gradient(120deg,#FFE680,#FFD60A 55%,#F5B800);box-shadow:0 30px 80px -30px rgba(255,214,10,.5)}
+.sp-cta.gold h3{color:#1a1403}.sp-cta.gold p{color:#3a2f06}
+.sp-cta .side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.sp-cta .side a.more{color:#1a1403;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.sp-cta .side{align-items:flex-start}}
+.trust{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 18px;margin-top:32px;padding-top:28px;border-top:1px solid var(--bd)}
+.trust small{color:var(--tx,#fff);font:700 18px Montserrat,sans-serif;white-space:nowrap}
+.trust img{height:32px;width:auto;max-width:108px;object-fit:contain;opacity:.92}
+@media(max-width:700px){.trust{justify-content:flex-start}.trust small{width:100%}.trust img{height:34px;max-width:120px}}
+.trust img.lt{background:#fff;padding:6px 10px;border-radius:8px}
+.trust .t-txt{font:800 22px Montserrat,sans-serif;color:#fff;opacity:.92}
+.trust img.t-netwise{height:20px;max-width:96px}.trust img.t-lingaro,.trust img.t-carlsberg{height:50px;max-width:150px}
+@media(max-width:700px){.trust img.t-netwise{height:16px}.trust img.t-lingaro,.trust img.t-carlsberg{height:42px}}
+</style>
+<section class="band" id="partner"><div class="wrap">
+  <span class="zone">Partnerstwo 2027</span>
+  <h2>Dla partnerów: postaw markę tam, gdzie <em>powstają rozwiązania Power Platform</em></h2>
+  <p class="sub">Szukamy partnera na kolejne edycje. Jedna sala, sami praktycy, zero przypadkowej publiczności.</p>
+  <div class="sp-intro">
+    <div>
+      <p>Na każdym meetupie spotykają się architekci, developerzy i liderzy, którzy wdrażają Power Platform, Dynamics 365 i Copilot Studio w polskich firmach. Jako partner #27 docierasz do nich bezpośrednio: na sali, na scenie i w kanałach społeczności.</p>
+      <p>Zakres dopasujemy do celu: sprzedaż, rekrutacja albo budowanie marki eksperckiej. Wystarczy jedna rozmowa z organizatorami.</p>
+    </div>
+    <ul class="pp-stats" id="pitch"></ul>
+  </div>
+  <div class="pp-hook">
+    <p class="q">Twoja firma działa w&nbsp;naszym regionie w&nbsp;technologiach Microsoft?<br><em>Jej miejsce jest wśród naszych Partnerów.</em></p>
+    <ul class="chips"><li>Dynamics 365</li><li>Power Platform</li><li>AI</li><li>Copilot Studio</li><li>Copilot</li><li>Microsoft 365</li></ul>
+  </div>
+  <ol class="steps">
+    <li class="glass"><h3>Obecność na sali i na scenie</h3><p>Powitanie partnera, krótkie wystąpienie, roll-up w sali i rozmowy z uczestnikami podczas networkingu.</p></li>
+    <li class="glass"><h3>Widoczność przed i po wydarzeniu</h3><p>Logo na grafikach, seria postów na LinkedIn przed i po meetupie oraz stałe miejsce w archiwum społeczności.</p></li>
+    <li class="glass"><h3>Kontakt z ekspertami i talentami</h3><p>Bezpośredni dostęp do praktyków Power Platform i AI, wsparcie employer brandingu i rekrutacji.</p></li>
+  </ol>
+  <div class="sp-cta gold"><div><h3>Zostań Partnerem edycji #27</h3><p>Napisz do nas. Przygotujemy propozycję pod Twoje cele i pokażemy, jak wyglądały poprzednie edycje.</p></div><a class="cta navy" href="https://www.linkedin.com/company/mazovia-power-platform/">Zostań Partnerem</a></div>
+  <div class="trust" id="trust"><small>Nasi dotychczasowi Partnerzy</small></div>
+</div></section>
+
+<style>
+footer{margin-top:24px;padding:48px 0 56px;border-top:1px solid var(--bd);background:#050a24}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:center}
+footer img{width:200px;height:236px;object-fit:cover;border-radius:16px;border:1px solid var(--bd2)}
+footer p{color:var(--soft);margin:10px 0 0}
+@media(max-width:640px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer img{width:160px;height:190px}}
+</style>
+<footer><div class="wrap">
+  <div>
+    <h2>Do zobaczenia na kolejnych wydarzeniach Mazovia PP Community</h2>
+    <p>Mazovia Power Platform Community · Power Platform · Dynamics 365 · AI &amp; Copilot Studio</p>
+    <p><a href="https://www.linkedin.com/company/mazovia-power-platform/">linkedin.com/company/mazovia-power-platform</a></p>
+    <p style="font-size:13px;color:var(--mute)">Dane: Luma, wydarzenia i posty na LinkedIn. Brak danych dla #5.</p>
+  </div>
+  <img src="img/mazovik.jpg" alt="Mazovik pokazuje kciuk w górę">
+</div></footer>
+
+<script>
+{
+const LOGO={ms:['logo-ms-full.png','tr'],sii:['logo-sii.png','tr'],online:['logo-teams.png','tr'],n7:['logo-7n.svg','tr'],netwise:['logo-netwise.png','tr'],pwc:['logo-pwc.png'],epam:['logo-epam.png','dk dk-epam'],lingaro:['logo-lingaro.png','dk dk-lingaro'],carlsberg:['logo-carlsberg.png','dk dk-carlsberg'],a4c:['logo-all4cloud.png','']};
+const PL={ms:'Microsoft Polska',sii:'Sii Polska',epam:'EPAM Systems',lingaro:'Lingaro',carlsberg:'Carlsberg Polska',a4c:'All4Cloud Grupa APN Promise',n7:'7N',netwise:'Netwise',pwc:'PwC Polska',bolek:'Bolek Pub & Restaurant',online:'Online (Teams)'};
+const ADDR={ms:'Al. Jerozolimskie 195A, Warszawa',sii:'al. Niepodległości 69, Warszawa',epam:'Al. Solidarności 173, Warszawa',lingaro:'al. Puławska 180, Warszawa',carlsberg:'al. Krakowiaków 34, Warszawa',n7:'Puławska 182, Warszawa',bolek:'al. Niepodległości 211, Warszawa',online:'Microsoft Teams'};
+const PHOTO=new Set(['marcin-wieczorek','ewa-tomczyk','joanna-cichowicz','pawel-nasiadka','michal-lutoborski','michael-roth','yannick-reekmans','pawel-walczak','greg-strzyminski','krzysztof-baranski','michal-kondracki','michal-guzowski','paulina-palczynska','marta-poszytek','marta-uszynska','gabriela-janik','amelia-kotlowska','magdalena-kaczkowska','jakub-nowakowski','marcin-hnat','maria-snitko','paulina-nienajadlo','krzysztof-kania','tomasz-poszytek','dawid-ziolkowski','kamil-kubiczek','karol-lugowski','zbigniew-lukowski','mariusz-jakubowski','michal-krezymon','michal-wypych','damian-dylak','pawel-mazur','liza-davydovich','mariusz-jaguscik','lukasz-falacinski','marcin-ciezak','dawid-szpyra','sergii-syvokon','sergei-borenkov']);
+const LI={'Marcin Wieczorek':'https://www.linkedin.com/in/wieczorekmarcin/','Ewa Tomczyk':'https://www.linkedin.com/in/ewa-tomczyk-33550314a/','Marta Poszytek':'https://www.linkedin.com/in/martaposzytek/','Marta Uszyńska':'https://www.linkedin.com/in/marta-uszy%C5%84ska-8026a5272/','Maria Śnitko':'https://www.linkedin.com/in/maria-%C5%9Bnitko/','Gabriela Janik':'https://www.linkedin.com/in/gabriela-janik/','Mariusz Jakubowski':'https://www.linkedin.com/in/mariuszjakubowski/','Zbigniew Łukowski':'https://www.linkedin.com/in/zbigniew-%C5%82ukowski-a83809182/','Krzysztof Kania':'https://www.linkedin.com/in/krzysztof-stefan-kania/','Michał Krezymon':'https://www.linkedin.com/in/michalkrezymon/','Michał Wypych':'https://www.linkedin.com/in/wypych/','Dawid Ziolkowski':'https://www.linkedin.com/in/dawid-ziolkowski/','Amelia Kotłowska':'https://www.linkedin.com/in/amelia-kot%C5%82owska/','Damian Dylak':'https://www.linkedin.com/in/damian-dylak-b49007156/','Kamil Kubiczek':'https://www.linkedin.com/in/kamil-kubiczek/','Karol Ługowski':'https://www.linkedin.com/in/karol-lugowski/','Tomasz Poszytek':'https://www.linkedin.com/in/tomaszposzytek/','Magdalena Kączkowska':'https://www.linkedin.com/in/magdalena-kaczkowska-powergirl/','Jakub Nowakowski':'https://www.linkedin.com/in/jakub-nowakowski-007831248/','Sergii Syvokon':'https://www.linkedin.com/in/sergii-syvokon-863591235/','Sergei Borenkov':'https://www.linkedin.com/in/sergeiborenkov/','Marcin Ciężak':'https://www.linkedin.com/in/marcinciezak/','Dawid Szpyra':'https://www.linkedin.com/in/dawid-szpyra/','Łukasz Falaciński':'https://www.linkedin.com/in/lfalacinski/','Mariusz Jaguścik':'https://www.linkedin.com/in/mariusz-jaguscik/','Liza Davydovich':'https://www.linkedin.com/in/liza-davydovich/','Paweł Mazur':'https://www.linkedin.com/in/pawe%C5%82-mazur-711b0694/'};
+const ROLE={'Tomasz Poszytek':'Power Platform Advisor, Microsoft MVP','Krzysztof Kania':'Microsoft MVP','Magdalena Kączkowska':'Power Platform Solution Architect & Agentic AI Expert','Zbigniew Łukowski':'Power Platform','Dawid Ziolkowski':'Microsoft Business Applications MVP','Kamil Kubiczek':'Microsoft','Karol Ługowski':'Microsoft Solutions Architect','Mariusz Jakubowski':'PwC Polska','Michał Krezymon':'PwC','Michał Wypych':'Managing Solution Architect','Paweł Mazur':'Sii Poland','Liza Davydovich':'Heineken','Mariusz Jaguścik':'Carlsberg Polska','Marcin Hnat':'Lingaro','Łukasz Falaciński':'CTO, Developico','Jakub Nowakowski':'AI Adoption & Change Management Lead','Gabriela Janik':'Business Analyst, Power Platform Lecturer','Krzysztof Barański':'Power Platform Developer','Maria Śnitko':'SWPS','Paulina Nienajadło':'SWPS'};
+// sessions: [names, title, tags]
+const E=[
+{n:1,d:'2023-09-14',t:'17:30',h:'ms',li:58,lk:'https://www.linkedin.com/events/7092896706266087425/',img:'ev1.jpg',s:[[['Dawid Ziolkowski'],null],[['Kamil Kubiczek'],null]],note:'Pierwsze spotkanie społeczności'},
+{n:2,d:'2023-10-19',t:'17:30',h:'ms',li:35,lk:'https://www.linkedin.com/events/7117105459181817856/',img:'ev2.jpg',s:[[['Karol Ługowski'],null],[['Krzysztof Kania'],'Mastering the Art of Responsive Canvas Apps',['Power Apps']]]},
+{n:3,d:'2023-11-16',t:'17:30',h:'online',li:41,lk:'https://www.linkedin.com/events/7125830812523986945/',img:'ev3.jpg',s:[[['Zbigniew Łukowski'],'Power Apps / Power Automate: testing code & guidelines overview',['Power Apps','Power Automate','Testy i jakość']],[['Mariusz Jakubowski'],'Power Pages + API Management: klucz do bezpiecznego udostępniania dodatkowych funkcji',['Power Pages','Integracje']]]},
+{n:4,d:'2023-12-21',t:'17:30',h:'online',li:39,lk:'https://www.linkedin.com/events/7135972805602402305/',img:'ev4.jpg',s:[[['Zbigniew Łukowski'],null],[['Michał Krezymon'],null]],note:'Edycja świąteczna'},
+{n:5},{n:6,d:'2024-03-07',t:'17:30',h:'online',ph:['ev6.jpg','ph6-1.jpg','ph6-2.jpg','ph6-3.jpg'],name:'Mazovia Power Platform #6 – Women\'s Day Edition',s:[[['Magdalena Kączkowska'],'Power Apps Tips & Tricks by PowerGirl',['Power Apps']],[['Paulina Pałczyńska'],'Pierwsze kroki na ścieżce Power',['Kariera i rozwój']]]},
+{n:7,d:'2024-05-20',t:'17:30',h:'ms',li:30,lk:'https://www.linkedin.com/events/7195321724593172480/',img:'ev7.jpg',ph:['ph7-1.jpg'],s:[[['Michał Wypych'],'Licencjonowanie Microsoft Power Platform',['Strategia i adopcja']],[['Tomasz Poszytek'],'Power Automate na sterydach – wsparcie AI w automatyzacji',['Power Automate','AI i Copilot']]]},
+{n:8,d:'2024-10-24',t:'17:30',h:'ms',img:'ev8.jpg',ph:['ph8-0.jpg','ph8-1.jpg','ph8-2.jpg','ph8-3.jpg'],s:[[['Krzysztof Kania'],'Maximize Efficiency in Canvas Apps: Mastering Named Formulas',['Power Apps']],[['Greg Strzymiński'],'Implementing VLS (Visual-Level Security) in Power BI',['Power BI']]],note:'Pierwszy meetup po wakacjach'},
+{n:9,d:'2024-11-28',t:'17:30',h:'ms',lu:33,u:'https://luma.com/b21rj46k',img:'ev9.jpg',ph:['ph9-b.jpg', 'ph9-a.jpg', 'ph9-c.jpg'],s:[[['Marcin Wieczorek'],'Azure API Management i Custom Connectors w Power Platform',['Integracje']],[['Paweł Walczak'],'Citizen Developer: Między biznesem a technologią (Case Study)',['Case study','Strategia i adopcja']]],note:'Pierwsza edycja na Lumie'},
+{n:10,d:'2024-12-17',t:'18:00',h:'online',img:'ev10.jpg',ph:['ph10-a.jpg'],s:[[['Michael Roth'],'Hands-on governance: 10-step roadmap to implement Power Platform governance tomorrow',['Governance i ALM']],[['Yannick Reekmans'],'Native GIT and other new pro-code features in Power Platform',['Pro-dev','Governance i ALM']]],note:'Edycja online z zagranicznymi prelegentami'},
+{n:11,d:'2025-01-23',t:'17:30',h:'bolek',sp:'pwc',lu:34,u:'https://luma.com/cqqousex',img:'ev11.jpg',ph:['ph11-c.jpg', 'ph11-a.jpg', 'ph11-b.jpg', 'ph11-d.jpg', 'ph11-e.jpg', 'ph11-f.jpg', 'ph11-g.jpg', 'ph11-h.jpg', 'ph11-i.jpg', 'ph11-j.jpg', 'ph11-k.jpg', 'ph11-l.jpg', 'ph11-m.jpg', 'ph11-n.jpg'],s:[[['Gabriela Janik'],'Power Apps Canvas App Template',['Power Apps']],[['Marcin Ciężak','Karol Ługowski'],'Hands-on with Copilot Agents – Our insights and lessons learned',['Copilot Studio','AI i Copilot']]]},
+{n:12,d:'2025-02-20',t:'17:30',h:'ms',lu:25,u:'https://luma.com/rtxraies',img:'ev12.jpg',ph:['ph12-1.jpg', 'ph12-2.jpg', 'ph12-3.jpg', 'ph12-4.jpg', 'ph12-5.jpg', 'ph12-6.jpg', 'ph12-7.jpg', 'ph12-8.jpg', 'ph12-9.jpg', 'ph12-10.jpg', 'ph12-11.jpg'],s:[[['Magdalena Kączkowska'],'Model-Driven App + Canvas w Power Apps. Możliwości i ograniczenia.',['Power Apps']],[['Michał Wypych'],'Jak zostać partnerem Microsoft?',['Strategia i adopcja']]]},
+{n:13,d:'2025-03-20',t:'17:30',h:'ms',lu:19,u:'https://luma.com/7o7l1xhx',img:'ev13.jpg',ph:['ph13-a.jpg', 'ph13-b.jpg', 'ph13-c.jpg'],s:[[['Michał Lutoborski'],'Śledzenie przetwarzania rekordów za pomocą Power Automate i Desktop Flows przy użyciu SharePoint',['Power Automate']],[['Tomasz Poszytek'],'Optimizing cloud flows: Techniques for maximum efficiency',['Power Automate']]]},
+{n:14,d:'2025-04-24',t:'17:30',h:'ms',sp:'netwise',lu:27,u:'https://luma.com/1f5j4pq1',img:'ev14.jpg',ph:['ph14-2.jpg', 'ph14-a.jpg', 'ph14-b.jpg', 'ph14-c.jpg', 'ph14-d.jpg', 'ph14-e.jpg', 'ph14-f.jpg', 'ph14-g.jpg', 'ph14-h.jpg', 'ph14-i.jpg', 'ph14-j.jpg', 'ph14-k.jpg', 'ph14-l.jpg', 'ph14-m.jpg', 'ph14-n.jpg'],s:[[['Joanna Cichowicz'],'Empatia i negocjacje w świecie Power Platform: współpraca z interesariuszami bez krzyków i łez',['Komunikacja']],[['Paweł Nasiadka'],'Praca na zmiennych w Copilot Studio',['Copilot Studio']]]},
+{n:15,d:'2025-05-21',t:'17:30',h:'ms',lu:23,u:'https://luma.com/w3r6cm2y',img:'ev15.jpg',ph:['ph15-b.jpg','ph15-a.jpg','ph15-c.jpg'],s:[[['Michał Kondracki'],'Zarządzanie i administracja agentami AI w SharePoint',['AI i Copilot','Governance i ALM']],[['Michał Guzowski'],'4 wdrożenia Power Platform, które coś zmieniły',['Case study']]]},
+{n:16,d:'2025-06-25',t:'17:30',h:'ms',lu:30,u:'https://luma.com/4w63gn1v',img:'ev16.jpg',ph:['ph16-1.jpg','ph16-2.jpg','ph16-3.jpg'],s:[[['Krzysztof Barański'],'Kto tu rządzi? Czyli jak ogarnąć uprawnienia i administrację w Dataverse',['Governance i ALM']],[['Tomasz Poszytek'],'End of an era: What comes after SharePoint Workflows & InfoPath?',['Power Automate']]],note:'Ostatnie przed wakacjami'},
+{n:17,d:'2025-10-22',t:'18:00',h:'ms',lu:27,u:'https://luma.com/v1gxqj9c',img:'ev17.jpg',ph:['ph17-0.jpg','ph17-4.jpg','ph17-1.jpg','ph17-2.jpg','ph17-3.jpg','ph17-5.jpg', 'ph17-6.jpg', 'ph17-7.jpg', 'ph17-8.jpg', 'ph17-9.jpg'],s:[[['Marta Poszytek'],'Algorytmy umysłu i ich bugi – pułapki poznawcze w komunikacji',['Komunikacja']],[['Magdalena Kączkowska'],'GenAI Pages w Model-Driven App, czyli Vibecoding w Power Platform',['Power Apps','AI i Copilot']]]},
+{n:18,d:'2025-11-27',t:'17:30',h:'sii',sp:'sii',lu:36,u:'https://luma.com/qwbszxjn',ph:['ph18-0.jpg', 'ph18-12.jpg', 'ph18-1.jpg', 'ph18-3.jpg', 'ph18-4.jpg', 'ph18-5.jpg', 'ph18-6.jpg', 'ph18-7.jpg', 'ph18-8.jpg', 'ph18-9.jpg', 'ph18-10.jpg', 'ph18-11.jpg'],s:[[['Damian Dylak'],'Jak z wykorzystaniem Entra External ID i Power Pages udostępnić Twoje rozwiązania w podejściu silosowym?',['Power Pages','Case study','Integracje']],[['Ewa Tomczyk','Marta Uszyńska','Mateusz Biały'],'Historia pewnego projektu',['Case study']]],note:'Pierwsze spotkanie w Sii'},
+{n:19,d:'2025-12-16',t:'17:30',h:'n7',sp:'n7',u:'https://luma.com/fspzss5r',img:'ev19.jpg',ph:['ph19.jpg', 'ph19-1.jpg', 'ph19-2.jpg', 'ph19-3.jpg', 'ph19-4.jpg', 'ph19-5.jpg', 'ph19-6.jpg'],s:[[['Gabriela Janik'],'Plan Smarter: Power Apps for Agile Tasks Tracking',['Power Apps']],[['Dawid Szpyra'],'Turbo dla aplikacji model-driven, czyli Plug-iny Dataverse i API',['Power Apps','Pro-dev']]],note:'Edycja świąteczna'},
+{n:20,d:'2026-02-11',t:'17:30',h:'ms',sp:'a4c',lu:49,u:'https://luma.com/qbl9bpf7',ph:['ev20.jpg', 'ph20-1.jpg', 'ph20-2.jpg', 'ph20-3.jpg', 'ph20-4.jpg', 'ph20-5.jpg', 'ph20-6.jpg', 'ph20-7.jpg', 'ph20-8.jpg', 'ph20-9.jpg', 'ph20-10.jpg'],s:[[['Maria Śnitko','Paulina Nienajadło','Amelia Kotłowska'],'Od IDI do Copilota: Sztuka zadawania pytań w projektowaniu interakcji',['UX i prompting','AI i Copilot']],[['Krzysztof Kania','Tomasz Poszytek'],'Error-Free Solutions: Error Handling in Power Apps and Power Automate',['Power Apps','Power Automate']]],note:'Jubileuszowe #20'},
+{n:21,d:'2026-03-25',t:'17:30',h:'sii',lu:30,u:'https://luma.com/fv0gmxzl',ph:['ph21-0.jpg', 'ph21.jpg', 'ph21a.jpg', 'ph21-1.jpg', 'ph21-2.jpg', 'ph21-3.jpg', 'ph21-4.jpg', 'ph21-5.jpg', 'ph21-6.jpg', 'ph21-7.jpg', 'ph21-8.jpg', 'ph21-9.jpg'],s:[[['Paweł Mazur'],'Low Code is dead. Or is it really? How AI is rebuilding the Power Platform',['AI i Copilot','Strategia i adopcja']],[['Liza Davydovich'],'Extending Power Apps with PCF',['Power Apps','Pro-dev']],[['Mariusz Jaguścik'],'Nietypowy przykład wykorzystania PowerBI Tile w Power Apps, czyli jak radzić sobie z (nie)kochaną delegacją',['Power BI','Power Apps']]],note:'Format: 1 pełna sesja i 2 krótsze'},
+{n:22,d:'2026-04-22',t:'17:30',h:'lingaro',lu:61,u:'https://luma.com/98fblxdq',ph:['ph22-0.jpg', 'ph22-1.jpg', 'ph22.jpg', 'ph22-2.jpg', 'ph22-3.jpg', 'ph22-4.jpg', 'ph22-5.jpg', 'ph22-6.jpg', 'ph22-7.jpg'],s:[[['Marcin Hnat'],'Democratization vs. Control: Finding the Right Balance in Governance',['Governance i ALM']],[['Łukasz Falaciński'],'Automating KSeF in Microsoft 365: a real-world case study & demo',['Integracje','Case study']]]},
+{n:23,d:'2026-05-27',t:'17:30',h:'carlsberg',lu:16,u:'https://luma.com/1lshajjp',img:'ev23.jpg',ph:['ph23-1.jpg', 'ph23-2.jpg', 'ph23-3.jpg', 'ph23-4.jpg', 'ph23-5.jpg', 'ph23-6.jpg', 'ph23-7.jpg', 'ph23-8.jpg', 'ph23-9.jpg'],s:[[['Marcin Ciężak'],'Copilot Studio – Agent, który pamięta…',['Copilot Studio']],[['Dawid Szpyra'],'Power BI i Power Apps w symbiozie – raporty w aplikacjach i aplikacje w raportach',['Power BI','Power Apps']]]},
+{n:24,d:'2026-10-22',t:'17:30',h:'epam',lu:44,u:'https://luma.com/wz5ii2ix',post:'https://lnkd.in/p/ehVK4CJa',ph:['ph24-0.jpg','ph24.jpg','ph24-1.jpg','ph24-2.jpg'],img:'ev24.jpg',s:[[['Tomasz Poszytek'],'Power Platform rollout: what to know and why',['Governance i ALM','Strategia i adopcja']],[['Sergii Syvokon','Sergei Borenkov'],'Power Platform AI powered development',['AI i Copilot','Pro-dev']]]},
+{n:25,d:'2026-11-25',t:'17:30',h:'sii',lu:34,u:'https://luma.com/cctfmrmh',img:'ev25.jpg',ph:['ph25.jpg','ph25-1.jpg','ph25-2.jpg','ph25-3.jpg','ph25-4.jpg','ph25-5.jpg','ph25-6.jpg'],s:[[['Magdalena Kączkowska'],'Customer Conversation Harness and Contact Center Intelligence: Copilot Studio AI Agents for Customer Engagement',['Copilot Studio','Dynamics 365 Contact Center']],[['Jakub Nowakowski'],'Ten agent mógł być mailem, czyli kiedy nie potrzebujesz agenta AI',['AI i Copilot','Strategia i adopcja']]]},
+{n:26,d:'2026-12-08',t:'18:00',h:'epam',lu:24,u:'https://luma.com/dduy0xve',post:'https://www.linkedin.com/feed/update/urn:li:activity:7536367505276305408/',ph:['ph26.jpg'],s:[[['Magdalena Kączkowska'],'„Hello, AI speaking” – Teams Phone Agent: od recepcji w Teams po Dynamics 365 Contact Center',['Copilot Studio','Dynamics 365 Contact Center']],[['Tomasz Poszytek'],'Copilot Computer Use – what it is, when to use it, and how it compares to traditional RPA',['Copilot Studio','Power Automate']]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L').toLowerCase().replace(/[^a-z]+/g,'-');
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const av=(n,c='av')=>PHOTO.has(slug(n))?`<img class="${c}" src="img/sp-${slug(n)}.jpg?v=10" alt="${esc(n)}" loading="lazy">`:`<span class="${c}" aria-hidden="true">${esc(ini(n))}</span>`;
+const liUrl=n=>LI[n]||'https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent(n);
+const nameLink=n=>`<button type="button" class="spb" data-sp="${esc(n)}" title="${esc(n)}: sesje i profil">${esc(n)}</button>`;
+const fmt=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][m-1]} ${y}`};
+const logo=(k,cls='lg')=>LOGO[k]?`<span class="${cls} ${LOGO[k][1]}"><img src="img/${LOGO[k][0]}" alt="${esc(PL[k])}"></span>`:`<span class="${cls} tx">${esc(PL[k]||'?')}</span>`;
+
+// KPIs
+const held=E.filter(e=>e.d),lu=held.filter(e=>e.lu),people=new Map();
+held.forEach(e=>(e.s||[]).forEach(([ns])=>ns.forEach(p=>{if(!people.has(p))people.set(p,[]);people.get(p).push(e.n)})));
+const sessions=held.reduce((a,e)=>a+(e.s||[]).length,0);
+const hostsUsed=new Set(held.map(e=>e.h).filter(h=>h!=='online'));
+document.getElementById('kpis').innerHTML=[[E.length,'meetupów od 09.2023'],[lu.reduce((a,e)=>a+e.lu,0),'zapisów na Lumie (#9–#26)'],[61,'rekord zapisów (#22, Lingaro)'],[people.size,'różnych prelegentów'],[hostsUsed.size,'firm-gospodarzy'],['~500','łączna frekwencja: uczestnicy wszystkich meetupów'],[`${Math.round(E.length*.5)}–${Math.round(E.length*3)} tys.`,'wyświetleń na LinkedIn'],['811+','obserwujących na LinkedIn']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+
+// speaker ranking
+const sp=[...people].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],'pl'));
+{const mv=(n,after)=>{const i=sp.findIndex(x=>x[0]===n);if(i<0)return;const [x]=sp.splice(i,1);const j=after?sp.findIndex(y=>y[0]===after)+1:0;sp.splice(j,0,x)};mv('Magdalena Kączkowska');mv('Tomasz Poszytek');mv('Magdalena Kączkowska','Tomasz Poszytek');mv('Dawid Ziolkowski','Zbigniew Łukowski')}
+const max=sp[0][1].length, multi=sp.filter(x=>x[1].length>1), one=sp.filter(x=>x[1].length===1);
+document.getElementById('spTot').innerHTML=`<div><b>${sp.length}</b><span>prelegentów łącznie</span></div><div><b>${sp.reduce((a,[,ev])=>a+ev.length,0)}</b><span>wystąpień na scenie</span></div>`;document.getElementById('spAll').innerHTML=sp.map(([n,ev])=>`<button type="button" class="pc${ev.length>1?' top':''}" data-sp="${esc(n)}" title="${esc(n)}: sesje i profil"><span class="ph">${av(n,'big')}${ev.length>1?`<span class="cnt" aria-label="${ev.length} wystąpień">×${ev.length}</span>`:''}</span><b>${esc(n)}</b>${ROLE[n]?`<small>${esc(ROLE[n])}</small>`:''}<i>${ev.map(x=>'#'+x).join(', ')}</i></button>`).join('');
+
+// topic ranking
+const tp=new Map();
+held.forEach(e=>(e.s||[]).forEach(([ns,t,tags])=>(tags||[]).forEach(g=>{if(!tp.has(g))tp.set(g,[]);tp.get(g).push({n:e.n,t,ns})})));
+const tps=[...tp].sort((a,b)=>b[1].length-a[1].length), tmax=tps[0][1].length;
+const TOOL={'Power Apps':['power-apps.svg'],'Power Automate':['power-automate.svg'],'Power BI':['power-bi.svg'],'Power Pages':['power-pages.svg'],'Copilot Studio':['copilot-studio.svg'],'AI i Copilot':['ms-copilot.png','github-copilot.png'],'Dynamics 365 Contact Center':['contact-center.svg'],'Integracje':['connectors.svg','apim.svg'],'Governance i ALM':['power-platform.svg','dataverse.svg'],'Pro-dev':['vscode.png','power-fx.svg'],'Testy i jakość':['power-apps.svg','power-automate.svg'],'Case study':['power-platform.svg','dataverse.svg'],'Strategia i adopcja':['power-platform.svg','ms-copilot.png'],'UX i prompting':['prompt-coach.png','ms-copilot.png'],'Komunikacja':['logo-teams.png'],'Kariera i rozwój':['power-platform.svg']};
+const sesN=k=>k===1?'sesja':(k%10>=2&&k%10<=4&&(k%100<12||k%100>14))?'sesje':'sesji';
+const tIcons=g=>(TOOL[g]||[]).map(f=>`<img src="img/${f.startsWith('logo-')?'':'tool/'}${f}" alt="">`).join('');
+document.getElementById('topics').innerHTML=tps.map(([g,l])=>`<button type="button" class="topic glass" data-tp="${esc(g)}" title="${esc(g)}: pokaż sesje"><div class="hd"><span class="ti">${tIcons(g)}</span><h3>${esc(g)}</h3><span class="cnt">${l.length}</span></div><div class="bar"><i style="width:${l.length/tmax*100}%"></i></div><span class="more">${l.length} ${sesN(l.length)} · zobacz listę <span aria-hidden="true">→</span></span></button>`).join('');
+
+// hosts
+const hc=new Map();held.forEach(e=>{hc.set(e.h,(hc.get(e.h)||[]).concat(e.n))});
+const hl=[...hc].filter(([k])=>k!=='bolek'&&k!=='online').sort((a,b)=>b[1].length-a[1].length);
+const CLI={ms:'https://www.linkedin.com/company/microsoft/',sii:'https://www.linkedin.com/company/sii-polska/',epam:'https://www.linkedin.com/company/epam-systems/',lingaro:'https://www.linkedin.com/company/lingaro/',carlsberg:'https://www.linkedin.com/company/carlsberg-group/',a4c:'https://www.linkedin.com/company/all4cloud/',n7:'https://www.linkedin.com/search/results/companies/?keywords=7N',netwise:'https://www.linkedin.com/search/results/companies/?keywords=Netwise',pwc:'https://www.linkedin.com/company/pwc-polska/',bolek:'https://www.linkedin.com/search/results/companies/?keywords=Bolek%20Pub%20%26%20Restaurant'};
+const hcard=(k,cnt,sm)=>{const inner=`${logo(k)}<div><div class="row"><h3>${esc(PL[k])}</h3><b>${cnt}</b></div><small>${sm}</small>${CLI[k]?'<span class="li">LinkedIn ↗</span>':''}</div>`;return CLI[k]?`<a class="host glass" href="${CLI[k]}" title="${esc(PL[k])} na LinkedIn">${inner}</a>`:`<div class="host glass">${inner}</div>`};
+document.getElementById('hosts').innerHTML=hl.map(([k,l])=>hcard(k,l.length,l.map(x=>'#'+x).join(', '))).join('')+hcard('a4c',1,'Sponsor #20 (w Microsoft)')+hcard('pwc',1,'Partner #11 (Bolek Pub)')+hcard('netwise',1,'Partner #14 (w Microsoft)')+(hc.get('online')?hcard('online',hc.get('online').length,'Gospodarz z przymrużeniem oka 😉 · '+hc.get('online').map(x=>'#'+x).join(', ')):'');
+
+// chart
+const vmax=Math.max(...E.map(e=>Math.max(e.lu||0,e.li||0))), lmax=Math.max(...E.map(e=>e.lu||0));
+const bar=(v,c,lab)=>`<div class="${c}" title="${lab}: ${v}"><span>${v}</span><i style="height:${v/vmax*85}%"></i></div>`;
+document.getElementById('cols').innerHTML=E.map(e=>`<div class="grp" title="#${e.n}">${e.li?bar(e.li,'col li','LinkedIn'):''}${e.lu?bar(e.lu,e.lu===lmax?'col top':'col','Luma'):''}</div>`).join('');
+document.getElementById('xl').innerHTML=E.map(e=>`<span>${e.n}</span>`).join('');
+
+// events
+const card=e=>{
+  const pics=[...(e.ph||[]),...(e.img?[e.img]:[])], cov=pics[0], rest=pics.slice(1), isPhoto=!!(e.ph&&e.ph.length);
+  const ppl=new Set((e.s||[]).flatMap(([ns])=>ns));
+  const reach=e.lu?[e.lu,'zapisanych na Lumie']:e.li?[e.li,'zainteresowanych na LinkedIn']:['–','brak danych o zapisach'];
+  const sess=(e.s||[]).map(([ns,t])=>`<li><span class="avs">${ns.map(n=>`<button type="button" class="spb" data-sp="${esc(n)}" title="${esc(n)}: sesje i profil">${av(n)}</button>`).join('')}</span><div><div class="t">${t?esc(t):'<span style="color:var(--mute)">Tytuł do uzupełnienia</span>'}</div><div class="p">${ns.map(nameLink).join(', ')}</div></div></li>`).join('');
+  const prt=(k,role)=>{const inner=`${logo(k)}<div><i>${role}</i><b>${esc(PL[k])}</b>${ADDR[k]&&role.startsWith('Gospodarz')?esc(ADDR[k]):''}</div>`;return CLI[k]?`<a class="prt" href="${CLI[k]}" title="${esc(PL[k])} na LinkedIn">${inner}</a>`:`<div class="prt">${inner}</div>`};
+  const MN=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];const q=['#'+e.n,'Mazovia Power Platform #'+e.n,e.name,e.d,fmt(e.d),e.d.split('-').reverse().join('.'),MN[e.d.slice(5,7)-1],ADDR[e.h],e.h==='online'?'online':'stacjonarnie',PL[e.h],PL[e.sp],...(e.s||[]).flatMap(([ns,t,g])=>[...ns,t,...(g||[])])].filter(Boolean).join(' ').toLowerCase();
+  return `<article class="ev glass${e.n===26?' wide':''}" id="ev-${e.n}" data-q="${esc(q)}">
+  <div class="media${cov&&!isPhoto?' gfx':''}">${cov?`<img src="img/${cov}" alt="${isPhoto?'Wspólne zdjęcie uczestników':'Grafika zapowiedzi'} meetupu #${e.n}" data-big="img/${cov}">`:`<div class="ph"><img src="img/mazovia.png" alt=""></div>`}
+    <div class="hostpill">${e.h!=='online'&&e.h!=='bolek'&&e.h!=='ms'?logo(e.h):''}${e.sp&&e.sp!==e.h?logo(e.sp):''}</div>
+    <div class="cap"><span class="k"><b>#${e.n}</b>${fmt(e.d)}${e.t?' · '+e.t:''}</span><h3>${esc(e.name||'Mazovia Power Platform #'+e.n)}</h3></div></div>
+  <div class="stats"><div class="${e.lu||e.li?'':'na'}"><b>${reach[0]}</b><span>${reach[1]}</span></div><div class="${ppl.size?'':'na'}"><b>${ppl.size||'–'}</b><span>prelegentów</span></div><div class="${(e.s||[]).length?'':'na'}"><b>${(e.s||[]).length||'–'}</b><span>${(e.s||[]).length===1?'sesja':'sesje'}</span></div></div>
+  <div class="evb">
+    <div><div class="lbl">Partnerzy spotkania</div><div class="partners">${e.h==='bolek'?'':prt(e.h,e.h==='online'?'Format':e.sp===e.h?'Gospodarz i sponsor':'Gospodarz')}${e.sp&&e.sp!==e.h?prt(e.sp,'Sponsor'):''}</div></div>
+    <div><div class="lbl">Agenda</div>${sess?`<ul class="ses">${sess}</ul>`:'<p style="color:var(--mute);margin:0;font-size:14px">Agenda do uzupełnienia</p>'}</div>
+    ${rest.length?`<div><div class="lbl">Galeria</div><div class="gal">${rest.map(f=>`<button type="button" data-big="img/${f}" aria-label="Powiększ zdjęcie z #${e.n}"><img src="img/${f}" alt="" loading="lazy"></button>`).join('')}</div></div>`:''}
+    <div class="foot">${e.note?`<span class="note">${esc(e.note)}</span>`:'<span class="note"></span>'}${e.u?`<a href="${e.u}">Luma ↗</a>`:''}${e.lk?`<a href="${e.lk}">Wydarzenie LinkedIn ↗</a>`:''}${e.post?`<a href="${e.post}">Post na LinkedIn ↗</a>`:''}</div>
+  </div></article>`;
+};
+const years={};[...held].reverse().forEach(e=>{const y=e.d.slice(0,4);(years[y]=years[y]||[]).push(e)});
+document.getElementById('missing').textContent='Brak publicznych danych dla edycji '+E.filter(e=>!e.d).map(e=>'#'+e.n).join(', ')+'. Jeśli masz zdjęcia lub agendę, dopiszemy je.';
+const avgLu=Math.round(lu.reduce((a,e)=>a+e.lu,0)/lu.length);
+document.getElementById('pitch').innerHTML=[[E.length,'meetupów od 2023'],['~500','łączna frekwencja na meetupach'],[61,'rekord zapisów'],['811+','obserwujących na LinkedIn'],[people.size,'ekspertów na scenie'],[new Set([...hostsUsed,...held.map(e=>e.sp).filter(Boolean)]).size,'firm-partnerów']].map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
+document.getElementById('trust').insertAdjacentHTML('beforeend',['ms','sii','epam','lingaro','carlsberg','a4c','pwc','n7','netwise'].map(k=>!LOGO[k]?`<b class="t-txt">${esc(PL[k].replace(' Polska',''))}</b>`:`<img src="img/${LOGO[k][0]}" alt="${esc(PL[k])}" class="t-${k}${k==='a4c'||k==='pwc'?' lt':''}">`).join(''));
+const evs=document.getElementById('evs');
+evs.innerHTML=held.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(card).join('');
+evs.className='evs';const evCards=[...evs.querySelectorAll('.ev')];
+function layEvs(){const vis=evCards.filter(c=>!c.hidden),all=vis.length===evCards.length;evCards.forEach(c=>c.classList.remove('wide'));if(vis.length%2===1)vis[all?0:vis.length-1].classList.add('wide')}
+layEvs();
+document.getElementById('q').addEventListener('input',ev=>{const q=ev.target.value.trim().toLowerCase();evCards.forEach(a=>a.hidden=!!q&&!a.dataset.q.includes(q));layEvs();const n=evCards.filter(c=>!c.hidden).length;const nr=document.getElementById('nores');nr.hidden=!q||n>0;nr.textContent=`Brak wydarzeń dla „${ev.target.value.trim()}”. Spróbuj roku, miesiąca, nazwiska, firmy albo tematu.`});
+const topBar=document.getElementById('bar');
+function barPad(){const img=topBar.querySelector('.brand img'),had=topBar.classList.contains('sm');img.style.transition='none';topBar.classList.remove('sm');document.body.style.paddingTop=topBar.offsetHeight+'px';topBar.classList.toggle('sm',had);void img.offsetWidth;img.style.transition=''}
+const onS=()=>{const sm=topBar.classList.contains('sm');if(!sm&&scrollY>60)topBar.classList.add('sm');else if(sm&&scrollY<8)topBar.classList.remove('sm')};
+barPad();setTimeout(barPad,400);setTimeout(barPad,1500);addEventListener('resize',barPad);addEventListener('load',barPad);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(barPad);addEventListener('scroll',onS,{passive:true});onS();
+const lb=document.getElementById('lb');
+const spd=document.getElementById('spd'),spdBody=document.getElementById('spdBody');
+function spOpen(n){const rows=held.slice().sort((a,b)=>a.d.localeCompare(b.d)).flatMap(e=>(e.s||[]).filter(([ns])=>ns.includes(n)).map(([ns,t])=>({e,t,o:ns.filter(x=>x!==n)})));if(!rows.length)return false;
+  const k=rows.length,w=k===1?'wystąpienie':k<5?'wystąpienia':'wystąpień',has=!!LI[n];
+  spdBody.innerHTML=`<div class="spd-h">${av(n,'big')}<div><h3 id="spdName">${esc(n)}</h3>${ROLE[n]?`<p>${esc(ROLE[n])}</p>`:''}<div class="n">${k} ${w} na meetupach Mazovii</div></div></div>
+  <ul class="spd-l">${rows.map(({e,t,o})=>`<li><div class="m"><a href="#ev-${e.n}" data-ev="${e.n}" title="Pokaż meetup #${e.n}">Meetup #${e.n}</a><span>${fmt(e.d)}</span>${e.h==='bolek'?'':`<span>· ${esc(PL[e.h]||'')}</span>`}</div><div class="t">${t?esc(t):'Tytuł do uzupełnienia'}</div>${o.length?`<div class="w">Wspólnie z: ${o.map(esc).join(', ')}</div>`:''}</li>`).join('')}</ul>
+  <div class="spd-f"><a class="cta" href="${liUrl(n)}" target="_blank" rel="noopener">${has?'Profil na LinkedIn':'Szukaj na LinkedIn'} <span aria-hidden="true">↗</span></a></div>`;
+  spd.showModal();spd.scrollTop=0;return true}
+function tpOpen(g){const l=(tp.get(g)||[]).slice().sort((a,b)=>a.n-b.n);if(!l.length)return;const byN=new Map(held.map(e=>[e.n,e]));
+  spdBody.innerHTML=`<div class="spd-h tph"><span class="ti">${tIcons(g)}</span><div><h3 id="spdName">${esc(g)}</h3><div class="n">${l.length} ${sesN(l.length)} na meetupach Mazovii</div></div></div>
+  <ul class="spd-l">${l.map(x=>{const e=byN.get(x.n);return `<li><div class="m"><a href="#ev-${x.n}" data-ev="${x.n}" title="Pokaż meetup #${x.n}">Meetup #${x.n}</a><span>${fmt(e.d)}</span>${e.h==='bolek'?'':`<span>· ${esc(PL[e.h]||'')}</span>`}</div><div class="t">${esc(x.t)}</div><div class="w">${x.ns.map(n=>`<button type="button" class="spb" data-sp="${esc(n)}" title="${esc(n)}: sesje i profil">${esc(n)}</button>`).join(', ')}</div></li>`}).join('')}</ul><div class="spd-f"></div>`;
+  if(!spd.open)spd.showModal();spd.scrollTop=0}
+document.addEventListener('click',ev=>{const a=ev.target.closest('[data-sp]');if(a){ev.preventDefault();if(spd.open)spd.close();spOpen(a.dataset.sp);return}const t=ev.target.closest('[data-tp]');if(t){ev.preventDefault();tpOpen(t.dataset.tp)}});
+spd.addEventListener('click',ev=>{if(ev.target===spd||ev.target.closest('.x')){spd.close();return}const j=ev.target.closest('[data-ev]');if(j){ev.preventDefault();spd.close();const q=document.getElementById('q');if(q.value){q.value='';q.dispatchEvent(new Event('input'))}const c=document.getElementById('ev-'+j.dataset.ev);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}});
+let lbSet=[],lbI=0;
+function lbShow(i){lbI=(i+lbSet.length)%lbSet.length;lb.querySelector('img').src=lbSet[lbI];const m=lbSet.length>1;lb.querySelectorAll('.nav').forEach(b=>b.hidden=!m);const c=lb.querySelector('.cnt2');c.hidden=!m;c.textContent=(lbI+1)+' / '+lbSet.length}
+evs.addEventListener('click',ev=>{const t=ev.target.closest('[data-big]');if(!t)return;const all=[...t.closest('.ev').querySelectorAll('[data-big]')].map(x=>x.dataset.big);lbSet=[...new Set(all)];lbShow(lbSet.indexOf(t.dataset.big));lb.showModal()});
+lb.addEventListener('click',ev=>{const n=ev.target.closest('.nav');if(n){ev.stopPropagation();lbShow(lbI+(n.classList.contains('next')?1:-1));return}lb.close()});
+lb.addEventListener('keydown',ev=>{if(lbSet.length<2)return;if(ev.key==='ArrowRight'){ev.preventDefault();lbShow(lbI+1)}if(ev.key==='ArrowLeft'){ev.preventDefault();lbShow(lbI-1)}});
+let lbX=null;lb.addEventListener('touchstart',ev=>{lbX=ev.touches[0].clientX},{passive:true});lb.addEventListener('touchend',ev=>{if(lbX===null||lbSet.length<2)return;const d=ev.changedTouches[0].clientX-lbX;lbX=null;if(Math.abs(d)>50)lbShow(lbI+(d<0?1:-1))},{passive:true});
+addEventListener('claude:export',e=>e.detail.setRows('#evs',held.map(x=>({Edycja:'#'+x.n,Data:x.d,Miejsce:PL[x.h],Sponsor:PL[x.sp]||'',Zapisani:x.lu||'',Zainteresowani:x.li||'',Sesje:(x.s||[]).map(([n,t])=>n.join(', ')+': '+(t||'?')).join(' | ')}))));
+}
+</script>
+<style>.brand img{flex:none}@media(max-width:560px){.bar-top .brand img{width:76px;height:76px}.bar-top.sm .brand img{width:40px;height:40px}.bar-top .brand,.bar-top:not(.sm) .brand{font-size:15px}}</style>
+</body>
+</html>
