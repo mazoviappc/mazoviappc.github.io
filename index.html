@@ -102,8 +102,9 @@ section.band .bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--acc
 </style>
 <div class="bar-top" id="bar"><div class="wrap">
   <a class="brand" href="#top"><img src="img/mazovia.png" alt=""><span>Mazovia Power Platform<small>Community · Warszawa</small></span></a>
-  <nav aria-label="Sekcje"><a href="#prelegenci">Prelegenci</a><a href="#tematy">Tematy</a><a href="#gospodarze">Partnerzy</a><a href="#frekwencja">Frekwencja</a><a href="#wydarzenia">Wydarzenia</a><a href="#dla-prelegentow">Dla prelegentów</a><a href="#partner" class="gold-l">Zostań Partnerem</a></nav>
-  <div class="hdr-cta"><a class="cta goldsm" href="#partner">Zostań Partnerem</a><a class="cta greensm" href="#dla-prelegentow">Zgłoś sesję</a><a class="cta" href="https://www.linkedin.com/company/mazovia-power-platform/">Obserwuj nas, żeby nie przegapić</a></div>
+  <nav aria-label="Sekcje"><a href="#prelegenci">Prelegenci</a><a href="#tematy">Tematy</a><a href="#gospodarze">Partnerzy</a><a href="#frekwencja">Frekwencja</a><a href="#wydarzenia">Wydarzenia</a><a href="#dla-prelegentow">Dla prelegentów</a><a href="https://www.linkedin.com/company/mazovia-power-platform/" class="mob-l">Obserwuj</a></nav>
+  <div class="hdr-cta"><a class="cta goldsm" href="#partner">Zostań Partnerem</a><a class="cta greensm" href="#dla-prelegentow">Zgłoś sesję</a><a class="cta follow" href="https://www.linkedin.com/company/mazovia-power-platform/">Obserwuj nas, żeby nie przegapić</a></div>
+  <div class="lang" role="group" aria-label="Język / Language"><button type="button" data-lang="pl" aria-pressed="true" title="Polski">PL</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></div>
 </div></div>
 <header class="hero" id="top"><div class="wrap">
   <h1>Trzy lata społeczności Power Platform na Mazowszu: <span>26 meetupów, 41 prelegentów</span></h1>
@@ -301,7 +302,9 @@ dialog#spd .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:40
 .spd-l .t{margin-top:7px;font:700 16px/1.3 Montserrat,sans-serif}
 .spd-l .w{margin-top:5px;font-size:13.5px;color:var(--soft)}
 .spd-f{padding:20px 26px 26px}.spd-f:empty{padding:0 0 26px}
-.spd-h.tph .ti img{width:52px;height:52px}.spd-l .w .spb{color:var(--cy)}.spd-l .w .spb:hover{text-decoration:underline}
+.spd-h.tph .ti img{width:52px;height:52px}.spd-l .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}.spd-l .who .spb{display:inline-flex;align-items:center;gap:8px}.spd-l .who .lbl{color:var(--mute)}
+.mini{width:30px;height:30px;flex:none;border-radius:50%;object-fit:cover;border:1.5px solid rgba(47,212,240,.55);background:#13236A;display:grid;place-items:center;font:700 11px Montserrat,sans-serif;color:var(--cy)}
+.spd-l .w .spb{color:var(--cy)}.spd-l .w .spb:hover{text-decoration:underline}
 .spd-f .cta{display:inline-flex;font-size:15.5px;padding:13px 20px}
 @media(max-width:520px){.spd-h{flex-direction:column;align-items:flex-start;padding:22px 18px 16px}.spd-l{padding:0 18px}.spd-f{padding:18px}}
 dialog#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}dialog#lb::backdrop{background:rgba(5,10,35,.88)}dialog#lb img{display:block;max-width:94vw;max-height:88vh;border-radius:12px}dialog#lb .nav{top:50%;right:auto;transform:translateY(-50%);width:52px;height:52px;background:rgba(10,20,64,.78);color:#fff;border:1px solid rgba(255,255,255,.35);font-size:34px;line-height:1;padding-bottom:6px}dialog#lb .nav.prev{left:10px}dialog#lb .nav.next{left:auto;right:10px}dialog#lb .nav:hover{background:var(--cy);color:#04122e}dialog#lb .nav[hidden],dialog#lb .cnt2[hidden]{display:none}dialog#lb .cnt2{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:rgba(10,20,64,.78);color:#fff;font:600 13px Inter,sans-serif}dialog#lb button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cy);color:#04122e;font:800 22px Montserrat,sans-serif;cursor:pointer}
@@ -458,6 +461,95 @@ footer p{color:var(--soft);margin:10px 0 0}
 </div></footer>
 
 <script>
+// ---------- PL / EN ----------
+const DICT={
+'Community · Warszawa':'Community · Warsaw',
+'Prelegenci':'Speakers','Tematy':'Topics','Partnerzy':'Partners','Frekwencja':'Attendance','Wydarzenia':'Events','Dla prelegentów':'For speakers',
+'Zostań Partnerem':'Become a Partner','Zgłoś sesję':'Submit a session','Obserwuj nas, żeby nie przegapić':'Follow us on LinkedIn','Obserwuj':'Follow',
+'Trzy lata społeczności Power Platform na Mazowszu:':'Three years of the Power Platform community in Mazovia:',
+'Łączy nas technologia i chęć dzielenia się tym, czego nie ma w dokumentacji: doświadczeniem z prawdziwych wdrożeń Power Platform, Dynamics 365 i AI. Dla jednych to rozwój i kolejny krok na ścieżce zawodowej, dla firm dostęp do wiedzy i ludzi, którzy tę technologię tworzą.':'What brings us together is technology and the will to share what the documentation leaves out: experience from real Power Platform, Dynamics 365 and AI projects. For some it means growth and the next step in their career; for companies, access to knowledge and to the people who build with this technology.',
+'Razem możemy więcej.':'Together we can do more.',
+'Przeglądaj wydarzenia':'Browse events','Kalendarz na Lumie':'Calendar on Luma',
+'meetupów od 09.2023':'meetups since Sept 2023','zapisów na Lumie (#9–#26)':'Luma registrations (#9–#26)','rekord zapisów (#22, Lingaro)':'record registrations (#22, Lingaro)','różnych prelegentów':'different speakers','firm-gospodarzy':'host companies','łączna frekwencja: uczestnicy wszystkich meetupów':'total attendance across all meetups','wyświetleń na LinkedIn':'impressions on LinkedIn','obserwujących na LinkedIn':'followers on LinkedIn',
+'Ludzie':'People','Prelegenci Mazovii':'Mazovia speakers','Wszyscy, którzy stanęli na naszej scenie. Od najczęściej występujących.':'Everyone who has taken our stage, most frequent speakers first.','prelegentów łącznie':'speakers in total','wystąpień na scenie':'talks on stage','Zostań prelegentem':'Become a speaker',
+'Liczba w rogu zdjęcia to liczba wystąpień na meetupach Mazovii. Kliknij osobę, aby zobaczyć jej sesje i profil na LinkedIn.':'The number in the corner of a photo is the number of talks at Mazovia meetups. Click a person to see their sessions and LinkedIn profile.',
+'Wiedza':'Knowledge','Najczęstsze tematy':'Most frequent topics',
+'Każda sesja ze znanym tytułem dostała od 1 do 3 tagów. Licznik to liczba sesji z danym tematem (sesja wspólna liczy się raz). Kliknij temat, aby zobaczyć jego sesje.':'Every session with a known title got 1 to 3 tags. The counter shows how many sessions cover a topic (a joint session counts once). Click a topic to see its sessions.',
+'AI i Copilot':'AI & Copilot','Strategia i adopcja':'Strategy & adoption','Governance i ALM':'Governance & ALM','Integracje':'Integrations','Komunikacja':'Communication','Testy i jakość':'Testing & quality','Kariera i rozwój':'Career & growth','UX i prompting':'UX & prompting',
+'Gospodarze i sponsorzy':'Hosts and sponsors','Partnerzy wydarzeń':'Event partners','Firmy, które otworzyły dla społeczności swoje biura lub wsparły spotkanie.':'Companies that opened their offices to the community or supported a meetup.',
+'Społeczność':'Community','Rekord: 61 osób na wspólnym meetupie z Lingaro':'Record: 61 people at the joint meetup with Lingaro','Dla każdej edycji: zainteresowani na LinkedIn i zapisani na Lumie. Gdy są oba źródła, słupki stoją obok siebie.':'For each edition: people interested on LinkedIn and registered on Luma. When both sources exist, the bars stand side by side.',
+'Zainteresowani na LinkedIn':'Interested on LinkedIn','Zapisani na Lumie':'Registered on Luma','Rekord':'Record','Brak słupka = brak danych':'No bar = no data',
+'Archiwum':'Archive','Podsumowania wydarzeń':'Event summaries','Każdy meetup w skrócie: zdjęcie, frekwencja, gospodarz, sponsor i sesje. Od najnowszych.':'Every meetup at a glance: photo, attendance, host, sponsor and sessions. Newest first.',
+'Brak publicznych danych dla edycji #5. Jeśli masz zdjęcia lub agendę, dopiszemy je.':'No public data for edition #5. If you have photos or the agenda, we will add them.',
+'Scena':'Stage','Dla prelegentów: jak przygotować dobrą sesję':'For speakers: how to prepare a good session',
+'Nie musisz być MVP ani mieć doświadczenia scenicznego. Najlepiej oceniane sesje to te z prawdziwych projektów.':'You don’t need to be an MVP or have stage experience. The best-rated sessions come from real projects.',
+'Na meetupie są zwykle dwie sesje, czasem jedna dłuższa i dwie krótsze. Sala to praktycy: developerzy, konsultanci, architekci i osoby z biznesu, które same budują aplikacje. Docenią konkret, demo i szczerą historię o tym, co nie zadziałało.':'A meetup usually has two sessions, sometimes one longer and two shorter ones. The room is full of practitioners: developers, consultants, architects and business people who build apps themselves. They value specifics, a demo and an honest story about what did not work.',
+'Dobry temat odpowiada na jedno pytanie, które ktoś na sali ma dziś w projekcie. Case study, wzorzec, porównanie podejść, nowa funkcja sprawdzona w praktyce albo błąd, który kosztował was tydzień.':'A good topic answers one question that someone in the room has in their project today. A case study, a pattern, a comparison of approaches, a new feature tested in practice or a mistake that cost you a week.',
+'Tematy, które działają':'Topics that work','Case study z liczbami: problem, rozwiązanie, efekt':'A case study with numbers: problem, solution, result','„Zrobiłem to na 3 sposoby, oto który wybrałem i dlaczego”':'“I did it 3 ways, here is the one I chose and why”','Governance, ALM i bezpieczeństwo z życia, nie z dokumentacji':'Governance, ALM and security from real life, not from the docs','Copilot Studio i agenci AI w realnym procesie':'Copilot Studio and AI agents in a real process','Integracje, Dataverse, Power Automate na dużej skali':'Integrations, Dataverse and Power Automate at scale','Krótkie 10–15 minut „jeden trik, jeden problem”':'A short 10–15 minutes: “one trick, one problem”',
+'Zacznij od jednego zdania':'Start with one sentence','Dla kogo jest sesja i co uczestnik wyniesie z sali':'Who the session is for and what attendees will take away','Tytuł obiecuje konkret, nie ogólnik':'The title promises something specific, not a generality','Abstrakt 3–4 zdania i krótkie bio ze zdjęciem':'A 3–4 sentence abstract and a short bio with a photo',
+'Zbuduj szkielet':'Build the outline','Problem → kontekst → rozwiązanie → demo → wnioski':'Problem → context → solution → demo → takeaways','Najwyżej 3 główne myśli':'Three main ideas at most','Mniej tekstu na slajdach, więcej zrzutów i schematów':'Less text on slides, more screenshots and diagrams',
+'Przygotuj demo, które nie zawiedzie':'Prepare a demo that won’t fail','Osobne środowisko i dane testowe bez danych klientów':'A separate environment and test data with no customer data','Nagranie zapasowe każdego kroku demo':'A backup recording of every demo step','Ukryj powiadomienia, zwiększ powiększenie ekranu':'Hide notifications, zoom in the screen',
+'Przetestuj na żywo':'Rehearse it live','Próba z zegarkiem w ręku, zostaw 10 minut na pytania':'Rehearse against the clock and leave 10 minutes for questions','Opowiedz sesję komuś spoza projektu':'Walk someone outside the project through the session','Wyślij organizatorom slajdy i wymagania techniczne':'Send the organisers your slides and technical requirements',
+'Bądź wcześniej':'Arrive early','Sprawdź HDMI lub USB-C, dźwięk i Wi-Fi gospodarza':'Check HDMI or USB-C, sound and the host’s Wi-Fi','Hotspot w telefonie jako plan B':'A phone hotspot as plan B','Woda, pilot do slajdów, ładowarka':'Water, a slide clicker, a charger',
+'Zbierz efekty':'Follow up','Udostępnij slajdy i repozytorium':'Share your slides and repository','Post na LinkedIn z oznaczeniem Mazovii':'A LinkedIn post tagging Mazovia','Zapytaj o feedback i wróć z kolejnym tematem':'Ask for feedback and come back with another topic',
+'Masz temat albo dopiero pomysł?':'Have a topic, or just an idea?','Napisz do nas. Pomożemy dopracować tytuł i abstrakt, a pierwszą próbę możesz zrobić z organizatorami.':'Write to us. We will help you polish the title and abstract, and you can do your first rehearsal with the organisers.','Zgłoś swoją sesję':'Submit your session',
+'Partnerstwo 2027':'Partnership 2027','Dla partnerów: postaw markę tam, gdzie':'For partners: put your brand where','powstają rozwiązania Power Platform':'Power Platform solutions are built',
+'Szukamy partnera na kolejne edycje. Jedna sala, sami praktycy, zero przypadkowej publiczności.':'We are looking for a partner for upcoming editions. One room, practitioners only, no accidental audience.',
+'Na każdym meetupie spotykają się architekci, developerzy i liderzy, którzy wdrażają Power Platform, Dynamics 365 i Copilot Studio w polskich firmach. Jako partner #27 docierasz do nich bezpośrednio: na sali, na scenie i w kanałach społeczności.':'Every meetup brings together architects, developers and leaders who implement Power Platform, Dynamics 365 and Copilot Studio in Polish companies. As the partner of #27 you reach them directly: in the room, on stage and in the community’s channels.',
+'Zakres dopasujemy do celu: sprzedaż, rekrutacja albo budowanie marki eksperckiej. Wystarczy jedna rozmowa z organizatorami.':'We tailor the scope to your goal: sales, recruitment or building an expert brand. One conversation with the organisers is enough.',
+'meetupów od 2023':'meetups since 2023','łączna frekwencja na meetupach':'total meetup attendance','rekord zapisów':'record registrations','ekspertów na scenie':'experts on stage','firm-partnerów':'partner companies',
+'Twoja firma działa w naszym regionie w technologiach Microsoft?':'Does your company work with Microsoft technologies in our region?','Jej miejsce jest wśród naszych Partnerów.':'It belongs among our Partners.',
+'Obecność na sali i na scenie':'Presence in the room and on stage','Powitanie partnera, krótkie wystąpienie, roll-up w sali i rozmowy z uczestnikami podczas networkingu.':'A partner welcome, a short talk, a roll-up in the room and conversations with attendees during networking.',
+'Widoczność przed i po wydarzeniu':'Visibility before and after the event','Logo na grafikach, seria postów na LinkedIn przed i po meetupie oraz stałe miejsce w archiwum społeczności.':'Your logo on the graphics, a series of LinkedIn posts before and after the meetup, and a permanent place in the community archive.',
+'Kontakt z ekspertami i talentami':'Access to experts and talent','Bezpośredni dostęp do praktyków Power Platform i AI, wsparcie employer brandingu i rekrutacji.':'Direct access to Power Platform and AI practitioners, and support for employer branding and recruitment.',
+'Zostań Partnerem edycji #27':'Become the Partner of edition #27','Napisz do nas. Przygotujemy propozycję pod Twoje cele i pokażemy, jak wyglądały poprzednie edycje.':'Write to us. We will prepare a proposal for your goals and show you what previous editions looked like.',
+'Nasi dotychczasowi Partnerzy':'Our Partners so far',
+'Do zobaczenia na kolejnych wydarzeniach Mazovia PP Community':'See you at the next Mazovia PP Community events','Dane: Luma, wydarzenia i posty na LinkedIn. Brak danych dla #5.':'Data: Luma, LinkedIn events and posts. No data for #5.',
+'zapisanych na Lumie':'registered on Luma','zainteresowanych na LinkedIn':'interested on LinkedIn','brak danych o zapisach':'no registration data','prelegentów':'speakers','sesja':'session','sesje':'sessions','sesji':'sessions',
+'Partnerzy spotkania':'Meetup partners','Gospodarz':'Host','Gospodarz i sponsor':'Host and sponsor','Galeria':'Gallery','Post na LinkedIn ↗':'LinkedIn post ↗','Wydarzenie LinkedIn ↗':'LinkedIn event ↗','Tytuł do uzupełnienia':'Title to be added',
+'Edycja online z zagranicznymi prelegentami':'Online edition with international speakers','Edycja świąteczna':'Christmas edition','Format: 1 pełna sesja i 2 krótsze':'Format: 1 full session and 2 shorter ones','Jubileuszowe #20':'Anniversary #20','Ostatnie przed wakacjami':'Last one before the summer break','Pierwsza edycja na Lumie':'First edition on Luma','Pierwsze spotkanie społeczności':'The community’s first meetup','Pierwsze spotkanie w Sii':'First meetup at Sii','Pierwszy meetup po wakacjach':'First meetup after the summer break',
+'Profil na LinkedIn':'LinkedIn profile','Szukaj na LinkedIn':'Search on LinkedIn',
+'Sekcje':'Sections','Szukaj w wydarzeniach':'Search events','Szukaj: prelegent, temat, firma…':'Search: speaker, topic, company…','Zamknij':'Close','Zdjęcie':'Photo','Poprzednie zdjęcie':'Previous photo','Następne zdjęcie':'Next photo',
+'Mazovia Power Platform Community: panorama Warszawy nocą i maskotka Mazovik':'Mazovia Power Platform Community: Warsaw skyline at night and the mascot Mazovik','Mazovik pokazuje kciuk w górę':'Mazovik giving a thumbs up',
+"„Hello, AI speaking” – Teams Phone Agent: od recepcji w Teams po Dynamics 365 Contact Center":"“Hello, AI speaking” – Teams Phone Agent: from a Teams reception desk to Dynamics 365 Contact Center","Ten agent mógł być mailem, czyli kiedy nie potrzebujesz agenta AI":"This agent could have been an email: when you don’t need an AI agent","Copilot Studio – Agent, który pamięta…":"Copilot Studio – an agent that remembers…","Power BI i Power Apps w symbiozie – raporty w aplikacjach i aplikacje w raportach":"Power BI and Power Apps in symbiosis – reports in apps and apps in reports","Nietypowy przykład wykorzystania PowerBI Tile w Power Apps, czyli jak radzić sobie z (nie)kochaną delegacją":"An unusual use of the Power BI tile in Power Apps: how to deal with the (un)loved delegation","Od IDI do Copilota: Sztuka zadawania pytań w projektowaniu interakcji":"From IDI to Copilot: the art of asking questions in interaction design","Turbo dla aplikacji model-driven, czyli Plug-iny Dataverse i API":"A turbo boost for model-driven apps: Dataverse plug-ins and the API","Jak z wykorzystaniem Entra External ID i Power Pages udostępnić Twoje rozwiązania w podejściu silosowym?":"How to share your solutions in a siloed approach using Entra External ID and Power Pages","Historia pewnego projektu":"The story of a certain project","Algorytmy umysłu i ich bugi – pułapki poznawcze w komunikacji":"Algorithms of the mind and their bugs – cognitive traps in communication","GenAI Pages w Model-Driven App, czyli Vibecoding w Power Platform":"GenAI Pages in a model-driven app: vibe coding in Power Platform","Kto tu rządzi? Czyli jak ogarnąć uprawnienia i administrację w Dataverse":"Who’s in charge here? Getting a grip on permissions and administration in Dataverse","Zarządzanie i administracja agentami AI w SharePoint":"Managing and administering AI agents in SharePoint","4 wdrożenia Power Platform, które coś zmieniły":"4 Power Platform implementations that made a difference","Empatia i negocjacje w świecie Power Platform: współpraca z interesariuszami bez krzyków i łez":"Empathy and negotiations in the world of Power Platform: working with stakeholders without shouting and tears","Praca na zmiennych w Copilot Studio":"Working with variables in Copilot Studio","Śledzenie przetwarzania rekordów za pomocą Power Automate i Desktop Flows przy użyciu SharePoint":"Tracking record processing with Power Automate and desktop flows using SharePoint","Model-Driven App + Canvas w Power Apps. Możliwości i ograniczenia.":"Model-driven app + canvas in Power Apps: possibilities and limitations","Jak zostać partnerem Microsoft?":"How to become a Microsoft partner","Azure API Management i Custom Connectors w Power Platform":"Azure API Management and custom connectors in Power Platform","Citizen Developer: Między biznesem a technologią (Case Study)":"Citizen developer: between business and technology (case study)","Power Automate na sterydach – wsparcie AI w automatyzacji":"Power Automate on steroids – AI support in automation","Licencjonowanie Microsoft Power Platform":"Microsoft Power Platform licensing","Pierwsze kroki na ścieżce Power":"First steps on the Power path","Power Pages + API Management: klucz do bezpiecznego udostępniania dodatkowych funkcji":"Power Pages + API Management: the key to securely exposing additional features"
+};
+const MON_PL=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],MON_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const plur=(n,one,many)=>n+' '+(+n===1?one:many);
+const RULES=[
+[new RegExp('(\\d{1,2}) ('+MON_PL.join('|')+') (\\d{4})','g'),(m,d,mo,y)=>`${MON_EN[MON_PL.indexOf(mo)]} ${d}, ${y}`],
+[/(\d+) meetupów, (\d+) prelegentów/,'$1 meetups, $2 speakers'],
+[/(\d+) sesj[aei] · zobacz listę/,(m,n)=>plur(n,'session','sessions')+' · view list'],
+[/(\d+) wystąpie(?:nie|nia|ń) na meetupach Mazovii/,(m,n)=>plur(n,'talk','talks')+' at Mazovia meetups'],
+[/(\d+) sesj[aei] na meetupach Mazovii/,(m,n)=>plur(n,'session','sessions')+' at Mazovia meetups'],
+[/^(\d+) wystąpie(?:nie|nia|ń)$/,(m,n)=>plur(n,'talk','talks')],
+[/^Wspólnie z:$/,'With:'],
+[/^Gospodarz z przymrużeniem oka 😉/,'Honorary host 😉'],
+[/\(w Microsoft\)/,'(at Microsoft)'],
+[/^(.+): sesje i profil$/,'$1: sessions and profile'],
+[/^(.+): pokaż sesje$/,(m,g)=>(DICT[g]||g)+': show sessions'],
+[/^(.+) na LinkedIn$/,'$1 on LinkedIn'],
+[/^Pokaż meetup #(\d+)$/,'Show meetup #$1'],
+[/^Wspólne zdjęcie uczestników meetupu #(\d+)$/,'Group photo from meetup #$1'],
+[/^Grafika zapowiedzi meetupu #(\d+)$/,'Announcement graphic for meetup #$1'],
+[/^Powiększ zdjęcie z #(\d+)$/,'Enlarge photo from #$1'],
+[/^Brak wydarzeń dla „(.*)”\. Spróbuj roku, miesiąca, nazwiska, firmy albo tematu\.$/,'No events for “$1”. Try a year, month, name, company or topic.'],
+[/(\d+)–(\d+) tys\./,'$1–$2K'],
+[/, Warszawa$/,', Warsaw']
+];
+let LANG='pl';
+const I_ATTRS=['title','aria-label','placeholder','alt'],oText=new WeakMap(),oAttr=new WeakMap();
+function trStr(s){const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2].replace(/\s+/g,' ');if(!core)return s;let out=DICT[core];if(out===undefined){out=core;for(const [re,rep] of RULES)out=out.replace(re,rep);if(out===core)return s}return m[1]+out+m[3]}
+function applyLang(root){root=root||document.body;const en=LANG==='en';
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const todo=[];while(n=w.nextNode()){const pe=n.parentElement;if(pe&&pe.tagName!=='SCRIPT'&&pe.tagName!=='STYLE')todo.push(n)}
+  todo.forEach(n=>{if(!oText.has(n)){if(!en)return;oText.set(n,n.nodeValue)}const v=en?trStr(oText.get(n)):oText.get(n);if(n.nodeValue!==v)n.nodeValue=v});
+  const els=root.nodeType===1?[root,...root.querySelectorAll('[title],[aria-label],[placeholder],[alt]')]:[];
+  els.forEach(e=>I_ATTRS.forEach(a=>{if(!e.hasAttribute(a))return;let o=oAttr.get(e);if(!o||!(a in o)){if(!en)return;o=o||{};o[a]=e.getAttribute(a);oAttr.set(e,o)}const v=en?trStr(o[a]):o[a];if(e.getAttribute(a)!==v)e.setAttribute(a,v)}))}
+function setLang(l,save){LANG=l==='en'?'en':'pl';document.documentElement.lang=LANG;document.title=LANG==='en'?'Mazovia Power Platform – meetup history':'Mazovia Power Platform – historia meetupów';
+  applyLang();document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG)));
+  if(save){try{localStorage.setItem('mazovia-lang',LANG)}catch(e){}try{const u=new URL(location.href);if(LANG==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}}
+  if(typeof barPad==='function')barPad()}
+new MutationObserver(ms=>{if(LANG!=='en')return;ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)applyLang(n);else if(n.nodeType===3&&n.parentElement)applyLang(n.parentElement)}))}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-lang]');if(b)setLang(b.dataset.lang,true)});
 {
 const LOGO={ms:['logo-ms-full.png','tr'],sii:['logo-sii.png','tr'],online:['logo-teams.png','tr'],n7:['logo-7n.svg','tr'],netwise:['logo-netwise.png','tr'],pwc:['logo-pwc.png'],epam:['logo-epam.png','dk dk-epam'],lingaro:['logo-lingaro.png','dk dk-lingaro'],carlsberg:['logo-carlsberg.png','dk dk-carlsberg'],a4c:['logo-all4cloud.png','']};
 const PL={ms:'Microsoft Polska',sii:'Sii Polska',epam:'EPAM Systems',lingaro:'Lingaro',carlsberg:'Carlsberg Polska',a4c:'All4Cloud Grupa APN Promise',n7:'7N',netwise:'Netwise',pwc:'PwC Polska',bolek:'Bolek Pub & Restaurant',online:'Online (Teams)'};
@@ -544,7 +636,7 @@ const card=e=>{
   const reach=e.lu?[e.lu,'zapisanych na Lumie']:e.li?[e.li,'zainteresowanych na LinkedIn']:['–','brak danych o zapisach'];
   const sess=(e.s||[]).map(([ns,t])=>`<li><span class="avs">${ns.map(n=>`<button type="button" class="spb" data-sp="${esc(n)}" title="${esc(n)}: sesje i profil">${av(n)}</button>`).join('')}</span><div><div class="t">${t?esc(t):'<span style="color:var(--mute)">Tytuł do uzupełnienia</span>'}</div><div class="p">${ns.map(nameLink).join(', ')}</div></div></li>`).join('');
   const prt=(k,role)=>{const inner=`${logo(k)}<div><i>${role}</i><b>${esc(PL[k])}</b>${ADDR[k]&&role.startsWith('Gospodarz')?esc(ADDR[k]):''}</div>`;return CLI[k]?`<a class="prt" href="${CLI[k]}" title="${esc(PL[k])} na LinkedIn">${inner}</a>`:`<div class="prt">${inner}</div>`};
-  const MN=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];const q=['#'+e.n,'Mazovia Power Platform #'+e.n,e.name,e.d,fmt(e.d),e.d.split('-').reverse().join('.'),MN[e.d.slice(5,7)-1],ADDR[e.h],e.h==='online'?'online':'stacjonarnie',PL[e.h],PL[e.sp],...(e.s||[]).flatMap(([ns,t,g])=>[...ns,t,...(g||[])])].filter(Boolean).join(' ').toLowerCase();
+  const MN=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];const q=['#'+e.n,'Mazovia Power Platform #'+e.n,e.name,e.d,fmt(e.d),e.d.split('-').reverse().join('.'),MN[e.d.slice(5,7)-1],MON_EN[e.d.slice(5,7)-1],ADDR[e.h],e.h==='online'?'online':'stacjonarnie in person onsite',PL[e.h],PL[e.sp],...(e.s||[]).flatMap(([ns,t,g])=>[...ns,t,DICT[t],...(g||[]),...(g||[]).map(x=>DICT[x])])].filter(Boolean).join(' ').toLowerCase();
   return `<article class="ev glass${e.n===26?' wide':''}" id="ev-${e.n}" data-q="${esc(q)}">
   <div class="media${cov&&!isPhoto?' gfx':''}">${cov?`<img src="img/${cov}" alt="${isPhoto?'Wspólne zdjęcie uczestników':'Grafika zapowiedzi'} meetupu #${e.n}" data-big="img/${cov}">`:`<div class="ph"><img src="img/mazovia.png" alt=""></div>`}
     <div class="hostpill">${e.h!=='online'&&e.h!=='bolek'&&e.h!=='ms'?logo(e.h):''}${e.sp&&e.sp!==e.h?logo(e.sp):''}</div>
@@ -569,7 +661,7 @@ function layEvs(){const vis=evCards.filter(c=>!c.hidden),all=vis.length===evCard
 layEvs();
 document.getElementById('q').addEventListener('input',ev=>{const q=ev.target.value.trim().toLowerCase();evCards.forEach(a=>a.hidden=!!q&&!a.dataset.q.includes(q));layEvs();const n=evCards.filter(c=>!c.hidden).length;const nr=document.getElementById('nores');nr.hidden=!q||n>0;nr.textContent=`Brak wydarzeń dla „${ev.target.value.trim()}”. Spróbuj roku, miesiąca, nazwiska, firmy albo tematu.`});
 const topBar=document.getElementById('bar');
-function barPad(){const img=topBar.querySelector('.brand img'),had=topBar.classList.contains('sm');img.style.transition='none';topBar.classList.remove('sm');document.body.style.paddingTop=topBar.offsetHeight+'px';topBar.classList.toggle('sm',had);void img.offsetWidth;img.style.transition=''}
+function barPad(){const img=topBar.querySelector('.brand img'),had=topBar.classList.contains('sm');img.style.transition='none';topBar.classList.remove('sm');document.body.style.paddingTop=topBar.offsetHeight+'px';topBar.classList.add('sm');document.documentElement.style.scrollPaddingTop=(topBar.offsetHeight+14)+'px';topBar.classList.toggle('sm',had);void img.offsetWidth;img.style.transition=''}
 const onS=()=>{const sm=topBar.classList.contains('sm');if(!sm&&scrollY>60)topBar.classList.add('sm');else if(sm&&scrollY<8)topBar.classList.remove('sm')};
 barPad();setTimeout(barPad,400);setTimeout(barPad,1500);addEventListener('resize',barPad);addEventListener('load',barPad);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(barPad);addEventListener('scroll',onS,{passive:true});onS();
 const lb=document.getElementById('lb');
@@ -577,12 +669,12 @@ const spd=document.getElementById('spd'),spdBody=document.getElementById('spdBod
 function spOpen(n){const rows=held.slice().sort((a,b)=>a.d.localeCompare(b.d)).flatMap(e=>(e.s||[]).filter(([ns])=>ns.includes(n)).map(([ns,t])=>({e,t,o:ns.filter(x=>x!==n)})));if(!rows.length)return false;
   const k=rows.length,w=k===1?'wystąpienie':k<5?'wystąpienia':'wystąpień',has=!!LI[n];
   spdBody.innerHTML=`<div class="spd-h">${av(n,'big')}<div><h3 id="spdName">${esc(n)}</h3>${ROLE[n]?`<p>${esc(ROLE[n])}</p>`:''}<div class="n">${k} ${w} na meetupach Mazovii</div></div></div>
-  <ul class="spd-l">${rows.map(({e,t,o})=>`<li><div class="m"><a href="#ev-${e.n}" data-ev="${e.n}" title="Pokaż meetup #${e.n}">Meetup #${e.n}</a><span>${fmt(e.d)}</span>${e.h==='bolek'?'':`<span>· ${esc(PL[e.h]||'')}</span>`}</div><div class="t">${t?esc(t):'Tytuł do uzupełnienia'}</div>${o.length?`<div class="w">Wspólnie z: ${o.map(esc).join(', ')}</div>`:''}</li>`).join('')}</ul>
+  <ul class="spd-l">${rows.map(({e,t,o})=>`<li><div class="m"><a href="#ev-${e.n}" data-ev="${e.n}" title="Pokaż meetup #${e.n}">Meetup #${e.n}</a><span>${fmt(e.d)}</span>${e.h==='bolek'?'':`<span>· ${esc(PL[e.h]||'')}</span>`}</div><div class="t">${t?esc(t):'Tytuł do uzupełnienia'}</div>${o.length?`<div class="w who"><span class="lbl">Wspólnie z: </span>${o.map(n=>`<button type="button" class="spb" data-sp="${esc(n)}" title="${esc(n)}: sesje i profil">${av(n,'mini')}<span>${esc(n)}</span></button>`).join('')}</div>`:''}</li>`).join('')}</ul>
   <div class="spd-f"><a class="cta" href="${liUrl(n)}" target="_blank" rel="noopener">${has?'Profil na LinkedIn':'Szukaj na LinkedIn'} <span aria-hidden="true">↗</span></a></div>`;
   spd.showModal();spd.scrollTop=0;return true}
 function tpOpen(g){const l=(tp.get(g)||[]).slice().sort((a,b)=>a.n-b.n);if(!l.length)return;const byN=new Map(held.map(e=>[e.n,e]));
   spdBody.innerHTML=`<div class="spd-h tph"><span class="ti">${tIcons(g)}</span><div><h3 id="spdName">${esc(g)}</h3><div class="n">${l.length} ${sesN(l.length)} na meetupach Mazovii</div></div></div>
-  <ul class="spd-l">${l.map(x=>{const e=byN.get(x.n);return `<li><div class="m"><a href="#ev-${x.n}" data-ev="${x.n}" title="Pokaż meetup #${x.n}">Meetup #${x.n}</a><span>${fmt(e.d)}</span>${e.h==='bolek'?'':`<span>· ${esc(PL[e.h]||'')}</span>`}</div><div class="t">${esc(x.t)}</div><div class="w">${x.ns.map(n=>`<button type="button" class="spb" data-sp="${esc(n)}" title="${esc(n)}: sesje i profil">${esc(n)}</button>`).join(', ')}</div></li>`}).join('')}</ul><div class="spd-f"></div>`;
+  <ul class="spd-l">${l.map(x=>{const e=byN.get(x.n);return `<li><div class="m"><a href="#ev-${x.n}" data-ev="${x.n}" title="Pokaż meetup #${x.n}">Meetup #${x.n}</a><span>${fmt(e.d)}</span>${e.h==='bolek'?'':`<span>· ${esc(PL[e.h]||'')}</span>`}</div><div class="t">${esc(x.t)}</div><div class="w who">${x.ns.map(n=>`<button type="button" class="spb" data-sp="${esc(n)}" title="${esc(n)}: sesje i profil">${av(n,'mini')}<span>${esc(n)}</span></button>`).join('')}</div></li>`}).join('')}</ul><div class="spd-f"></div>`;
   if(!spd.open)spd.showModal();spd.scrollTop=0}
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-sp]');if(a){ev.preventDefault();if(spd.open)spd.close();spOpen(a.dataset.sp);return}const t=ev.target.closest('[data-tp]');if(t){ev.preventDefault();tpOpen(t.dataset.tp)}});
 spd.addEventListener('click',ev=>{if(ev.target===spd||ev.target.closest('.x')){spd.close();return}const j=ev.target.closest('[data-ev]');if(j){ev.preventDefault();spd.close();const q=document.getElementById('q');if(q.value){q.value='';q.dispatchEvent(new Event('input'))}const c=document.getElementById('ev-'+j.dataset.ev);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}});
@@ -594,7 +686,23 @@ lb.addEventListener('keydown',ev=>{if(lbSet.length<2)return;if(ev.key==='ArrowRi
 let lbX=null;lb.addEventListener('touchstart',ev=>{lbX=ev.touches[0].clientX},{passive:true});lb.addEventListener('touchend',ev=>{if(lbX===null||lbSet.length<2)return;const d=ev.changedTouches[0].clientX-lbX;lbX=null;if(Math.abs(d)>50)lbShow(lbI+(d<0?1:-1))},{passive:true});
 addEventListener('claude:export',e=>e.detail.setRows('#evs',held.map(x=>({Edycja:'#'+x.n,Data:x.d,Miejsce:PL[x.h],Sponsor:PL[x.sp]||'',Zapisani:x.lu||'',Zainteresowani:x.li||'',Sesje:(x.s||[]).map(([n,t])=>n.join(', ')+': '+(t||'?')).join(' | ')}))));
 }
+{let l0='pl';try{l0=new URLSearchParams(location.search).get('lang')||localStorage.getItem('mazovia-lang')||'pl'}catch(e){}if(l0==='en')setLang('en')}
 </script>
+<style>
+.lang{display:inline-flex;flex:none;border:1px solid var(--bd);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.04)}
+.lang button{all:unset;cursor:pointer;padding:8px 12px;font:700 12.5px Montserrat,sans-serif;color:var(--soft);letter-spacing:.02em}
+.lang button:hover{color:var(--ink)}.lang button[aria-pressed=true]{background:var(--cy);color:#04122e}
+.lang button:focus-visible{outline:2px solid var(--cy);outline-offset:-2px}
+.bar-top nav a.mob-l{display:none}
+@media(max-width:700px){
+.bar-top .wrap{gap:8px 10px}
+.bar-top .lang{order:1;margin-left:auto}
+.bar-top .hdr-cta{order:2;flex:1 1 100%;margin-left:0;gap:8px}
+.bar-top .hdr-cta .follow{display:none}
+.bar-top .hdr-cta .goldsm,.bar-top .hdr-cta .greensm{display:inline-flex;flex:1 1 0;justify-content:center;text-align:center;max-width:none;font-size:13px;padding:9px 8px;white-space:nowrap}
+.bar-top nav a.mob-l{display:inline-block;color:var(--cy)}
+}
+</style>
 <style>.brand img{flex:none}@media(max-width:560px){.bar-top .brand img{width:76px;height:76px}.bar-top.sm .brand img{width:40px;height:40px}.bar-top .brand,.bar-top:not(.sm) .brand{font-size:15px}}</style>
 </body>
 </html>
