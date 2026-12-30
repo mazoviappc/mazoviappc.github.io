@@ -205,7 +205,7 @@ dialog#frm .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:40
 .tmc.md .ti{display:none}
 .tmc.xs{padding:4px 6px}.tmc.xs .nm,.tmc.xs .ti{display:none}.tmc.xs .ct{font-size:15px}
 .tm-cap{margin:10px 0 26px;color:var(--mute);font-size:13.5px}
-@media(max-width:700px){.tmap{height:600px}}
+@media(max-width:700px){.tmap{height:680px}}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .topic{padding:18px 20px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;width:100%;display:block;transition:transform .2s,border-color .2s}.topic:hover{transform:translateY(-3px);border-color:#A78BFA}.topic:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .topic .more{display:block;margin-top:12px;font-size:13.5px;color:var(--soft)}.topic:hover .more{color:var(--ink)}
@@ -800,6 +800,14 @@ frm.addEventListener('submit',async ev=>{ev.preventDefault();const fm=ev.target;
 .bar-top nav a.mob-l{display:inline-block;color:var(--cy)}
 }
 </style>
-<style>.brand img{flex:none}@media(max-width:560px){.bar-top .brand img{width:76px;height:76px}.bar-top.sm .brand img{width:40px;height:40px}.bar-top .brand,.bar-top:not(.sm) .brand{font-size:15px}}</style>
+<style>.brand img{flex:none}@media(max-width:560px){.bar-top .brand img{width:76px;height:76px}.bar-top.sm .brand img{width:40px;height:40px}.bar-top .brand,.bar-top:not(.sm) .brand{font-size:15px}}
+.tmc>span:last-child{display:flex;flex-direction:column;gap:3px;line-height:1.1;min-width:0}.tmc br{display:none}
+.tmc .nm{display:block;line-height:1.12}.tmc .ct{display:block;font-size:20px;color:var(--cy);opacity:1}
+.tmc.big .ct{font-size:30px}.tmc.sm .ct{font-size:15px}.tmc.xs .ct{font-size:13px}
+.tmc.sm .nm{font-size:11px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}
+.tmc.xs .nm{display:block;font-size:9.5px;line-height:1.08;overflow-wrap:anywhere;hyphens:auto}.tmc.xs{padding:5px 5px}.tmc.xs>span:last-child{gap:2px;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:700px){.tmc{padding:9px 10px}.tmc .nm{font-size:14px}.tmc.big .nm{font-size:18px}.tmc.sm{padding:6px 7px}.tmc.sm .nm{font-size:10.5px}.tmc .ti img{width:22px;height:22px}.tmc.big .ti img{width:30px;height:30px}}
+.tmc.sm .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+</style>
 </body>
 </html>
