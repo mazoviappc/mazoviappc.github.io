@@ -519,7 +519,7 @@ const MON_PL=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','s
 const plur=(n,one,many)=>n+' '+(+n===1?one:many);
 const RULES=[
 [new RegExp('(\\d{1,2}) ('+MON_PL.join('|')+') (\\d{4})','g'),(m,d,mo,y)=>`${MON_EN[MON_PL.indexOf(mo)]} ${d}, ${y}`],
-[/(\d+) meetupów, (\d+) prelegentów, (\d+) wystąpień, (\d+) Partnerów, (\S+) obserwujących, średnio ~(\d+) uczestników na meetupie i ~1 tys\. wyświetleń na LinkedIn miesięcznie/,'$1 meetups, $2 speakers, $3 talks, $4 Partners, $5 followers, ~$6 attendees per meetup on average and ~1K LinkedIn impressions a month'],
+[/(\d+) meetupów, (\d+) prelegentów, (\d+) wystąpień, (\d+) Partnerów, (\S+) obserwujących, średnio ~(\d+) uczestników na meetupie i do 3 tys\. wyświetleń na LinkedIn miesięcznie/,'$1 meetups, $2 speakers, $3 talks, $4 Partners, $5 followers, ~$6 attendees per meetup on average and up to 3K LinkedIn impressions a month'],
 [/(\d+) sesj[aei] · zobacz listę/,(m,n)=>plur(n,'session','sessions')+' · view list'],
 [/(\d+) wystąpie(?:nie|nia|ń) na meetupach Mazovii/,(m,n)=>plur(n,'talk','talks')+' at Mazovia meetups'],
 [/(\d+) sesj[aei] na meetupach Mazovii/,(m,n)=>plur(n,'session','sessions')+' at Mazovia meetups'],
@@ -654,7 +654,7 @@ const card=e=>{
 const years={};[...held].reverse().forEach(e=>{const y=e.d.slice(0,4);(years[y]=years[y]||[]).push(e)});
 document.getElementById('missing').textContent='Brak publicznych danych dla edycji '+E.filter(e=>!e.d).map(e=>'#'+e.n).join(', ')+'. Jeśli masz zdjęcia lub agendę, dopiszemy je.';
 const avgLu=Math.round(lu.reduce((a,e)=>a+e.lu,0)/lu.length);
-{const nP=new Set([...hostsUsed,...held.map(e=>e.sp).filter(Boolean)]).size,nT=held.reduce((a,e)=>a+(e.s||[]).reduce((x,[ns])=>x+ns.length,0),0),avg=Math.round(500/held.length/5)*5;document.getElementById('heroNums').textContent=`${E.length} meetupów, ${people.size} prelegentów, ${nT} wystąpień, ${nP} Partnerów, 811+ obserwujących, średnio ~${avg} uczestników na meetupie i ~1 tys. wyświetleń na LinkedIn miesięcznie`}
+{const nP=new Set([...hostsUsed,...held.map(e=>e.sp).filter(Boolean)]).size,nT=held.reduce((a,e)=>a+(e.s||[]).reduce((x,[ns])=>x+ns.length,0),0),avg=Math.round(500/held.length/5)*5;document.getElementById('heroNums').textContent=`${E.length} meetupów, ${people.size} prelegentów, ${nT} wystąpień, ${nP} Partnerów, 811+ obserwujących, średnio ~${avg} uczestników na meetupie i do 3 tys. wyświetleń na LinkedIn miesięcznie`}
 document.getElementById('pitch').innerHTML=[[E.length,'meetupów od 2023'],['~500','łączna frekwencja na meetupach'],[61,'rekord zapisów'],['811+','obserwujących na LinkedIn'],[people.size,'ekspertów na scenie'],[new Set([...hostsUsed,...held.map(e=>e.sp).filter(Boolean)]).size,'firm-partnerów']].map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
 document.getElementById('trust').insertAdjacentHTML('beforeend',['ms','sii','epam','lingaro','carlsberg','a4c','pwc','n7','netwise'].map(k=>!LOGO[k]?`<b class="t-txt">${esc(PL[k].replace(' Polska',''))}</b>`:`<img src="img/${LOGO[k][0]}" alt="${esc(PL[k])}" class="t-${k}${k==='a4c'||k==='pwc'?' lt':''}">`).join(''));
 const evs=document.getElementById('evs');
