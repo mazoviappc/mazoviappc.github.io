@@ -57,6 +57,32 @@ section.band .bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--acc
 #prelegenci .rank li:first-child .n{color:var(--acc)}
 #wydarzenia .cap .k b{background:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+button.cta{border:0;cursor:pointer;font-family:inherit}
+dialog#frm{border:1px solid var(--bd);padding:0;border-radius:20px;background:#0c1440;color:var(--ink);width:min(620px,94vw);max-height:92vh;overflow:auto;box-shadow:0 40px 120px -30px #000}
+dialog#frm::backdrop{background:rgba(5,10,35,.82)}
+dialog#frm .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:var(--cy);color:#04122e;font:800 22px Montserrat,sans-serif;cursor:pointer;z-index:1}
+.frm-b{padding:26px}
+.frm-b h3{margin:0 0 6px;font:800 24px/1.15 Montserrat,sans-serif}
+.frm-b>p{margin:0 0 18px;color:var(--soft);font-size:14.5px}
+.frm-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frm-g label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:var(--soft)}
+.frm-g label.w{grid-column:1/-1}
+.frm-g input,.frm-g select,.frm-g textarea{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:#fff;font:400 15px Inter,system-ui,sans-serif}
+.frm-g select option{color:#111}
+.frm-g textarea{min-height:96px;resize:vertical}
+.frm-g input:focus-visible,.frm-g select:focus-visible,.frm-g textarea:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+.frm-g fieldset{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+.frm-g legend{padding:0;margin-bottom:8px;font-size:13.5px;font-weight:600;color:var(--soft)}
+.frm-g fieldset label{display:flex;align-items:center;gap:7px;font-weight:500;color:var(--ink)}
+.frm-g fieldset input{width:auto}
+.frm-f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.frm-f small{flex:1 1 220px;color:var(--soft);font-size:12.5px;line-height:1.4}
+.frm-ok{display:grid;gap:12px}
+.frm-ok textarea{width:100%;box-sizing:border-box;min-height:180px;padding:12px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:#fff;font:400 13.5px/1.5 Inter,system-ui,sans-serif}
+.frm-ok .acts{display:flex;flex-wrap:wrap;gap:10px}
+.frm-ok b.to{color:var(--cy);white-space:nowrap}.frm-ok p{margin:0}
+@media(max-width:560px){.frm-g{grid-template-columns:1fr}.frm-b{padding:20px}}
 </style>
 </head>
 <body>
@@ -347,6 +373,7 @@ dialog#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92
   <div id="evs"></div>
   <p class="missing" id="missing"></p>
   <dialog id="spd" aria-labelledby="spdName"><button type="button" class="x" aria-label="Zamknij">×</button><div id="spdBody"></div></dialog>
+  <dialog id="frm" aria-labelledby="frmT"><button type="button" class="x" aria-label="Zamknij">×</button><div class="frm-b" id="frmBody"></div></dialog>
   <dialog id="lb" aria-label="Zdjęcie"><img alt=""><button type="button" class="x" aria-label="Zamknij">×</button><button type="button" class="nav prev" aria-label="Poprzednie zdjęcie">‹</button><button type="button" class="nav next" aria-label="Następne zdjęcie">›</button><span class="cnt2"></span></dialog>
 </div></section>
 
@@ -404,7 +431,7 @@ dialog#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92
     <li class="glass"><h3>Bądź wcześniej</h3><ul><li>Sprawdź HDMI lub USB-C, dźwięk i Wi-Fi gospodarza</li><li>Hotspot w telefonie jako plan B</li><li>Woda, pilot do slajdów, ładowarka</li></ul></li>
     <li class="glass"><h3>Zbierz efekty</h3><ul><li>Udostępnij slajdy i repozytorium</li><li>Post na LinkedIn z oznaczeniem Mazovii</li><li>Zapytaj o feedback i wróć z kolejnym tematem</li></ul></li>
   </ol>
-  <div class="sp-cta"><div><h3>Masz temat albo dopiero pomysł?</h3><p>Napisz do nas. Pomożemy dopracować tytuł i abstrakt, a pierwszą próbę możesz zrobić z organizatorami.</p></div><a class="cta navy" href="https://www.linkedin.com/company/mazovia-power-platform/">Zgłoś swoją sesję</a></div>
+  <div class="sp-cta"><div><h3>Masz temat albo dopiero pomysł?</h3><p>Napisz do nas. Pomożemy dopracować tytuł i abstrakt, a pierwszą próbę możesz zrobić z organizatorami.</p></div><button type="button" class="cta navy" data-form="session">Zgłoś swoją sesję</button></div>
 </div></section>
 
 <style>
@@ -457,7 +484,7 @@ dialog#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92
     <li class="glass"><h3>Widoczność przed i po wydarzeniu</h3><p>Logo na grafikach, seria postów na LinkedIn przed i po meetupie oraz stałe miejsce w archiwum społeczności.</p></li>
     <li class="glass"><h3>Kontakt z ekspertami i talentami</h3><p>Bezpośredni dostęp do praktyków Power Platform i AI, wsparcie employer brandingu i rekrutacji.</p></li>
   </ol>
-  <div class="sp-cta gold"><div><h3>Zostań Partnerem następnych edycji</h3><p>Napisz do nas. Przygotujemy propozycję pod Twoje cele i pokażemy, jak wyglądały poprzednie edycje.</p></div><a class="cta navy" href="https://www.linkedin.com/company/mazovia-power-platform/">Zostań Partnerem</a></div>
+  <div class="sp-cta gold"><div><h3>Zostań Partnerem następnych edycji</h3><p>Napisz do nas. Przygotujemy propozycję pod Twoje cele i pokażemy, jak wyglądały poprzednie edycje.</p></div><button type="button" class="cta navy" data-form="partner">Zostań Partnerem</button></div>
   <div class="trust" id="trust"><small>Nasi dotychczasowi Partnerzy</small></div>
 </div></section>
 
@@ -481,6 +508,7 @@ footer p{color:var(--soft);margin:10px 0 0}
 <script>
 // ---------- PL / EN ----------
 const DICT={
+'Wypełnij formularz, a zgłoszenie trafi do organizatorów Mazovia PP Community.':'Fill in the form and your submission will go to the Mazovia PP Community organisers.','Zgłoszenie sesji':'Session submission','Imię i nazwisko':'Full name','Imię i nazwisko *':'Full name *','E-mail *':'Email *','E-mail':'Email','Profil LinkedIn':'LinkedIn profile','Firma i stanowisko':'Company and role','Tytuł sesji':'Session title','Tytuł sesji *':'Session title *','Krótki opis sesji':'Short session description','Krótki opis sesji *':'Short session description *','Długość sesji':'Session length','20 minut':'20 minutes','30 minut':'30 minutes','45 minut':'45 minutes','Do ustalenia':'To be agreed','Język sesji':'Session language','Polski':'Polish','Angielski':'English','Preferowany termin':'Preferred date','Uwagi':'Notes','Wypełnij formularz, a wrócimy z propozycją współpracy.':'Fill in the form and we will come back with a partnership proposal.','Zgłoszenie Partnera':'Partner enquiry','Firma':'Company','Firma *':'Company *','Osoba kontaktowa':'Contact person','Osoba kontaktowa *':'Contact person *','Telefon':'Phone','Forma współpracy':'Type of partnership','Gospodarz spotkania (sala)':'Meetup host (venue)','Catering':'Catering','Nagrody i gadżety':'Prizes and swag','Inna':'Other','Wiadomość':'Message','Wysyłka otworzy Twój program pocztowy z gotową wiadomością. Dane trafią wyłącznie do organizatorów.':'Sending opens your email app with a ready message. Your details go only to the organisers.','Wyślij zgłoszenie':'Send','Jeszcze jeden krok':'One more step','W programie pocztowym otworzyła się gotowa wiadomość. Kliknij w nim „Wyślij”.':'A ready message has opened in your email app. Press Send there.','Nic się nie otworzyło? Skopiuj treść i wyślij ją na adres:':'Nothing opened? Copy the text and send it to:','Otwórz wiadomość ponownie':'Open the message again','Kopiuj treść':'Copy text','Skopiowano':'Copied',
 'Community · Warszawa':'Community · Warsaw',
 'Prelegenci':'Speakers','Tematy':'Topics','Partnerzy':'Partners','Frekwencja':'Attendance','Wydarzenia':'Events','Dla prelegentów':'For speakers',
 'Zostań Partnerem':'Become a Partner','Zgłoś sesję':'Submit a session','Obserwuj nas, żeby nie przegapić':'Follow us on LinkedIn','Obserwuj':'Follow',
@@ -715,6 +743,38 @@ lb.addEventListener('keydown',ev=>{if(lbSet.length<2)return;if(ev.key==='ArrowRi
 let lbX=null;lb.addEventListener('touchstart',ev=>{lbX=ev.touches[0].clientX},{passive:true});lb.addEventListener('touchend',ev=>{if(lbX===null||lbSet.length<2)return;const d=ev.changedTouches[0].clientX-lbX;lbX=null;if(Math.abs(d)>50)lbShow(lbI+(d<0?1:-1))},{passive:true});
 addEventListener('claude:export',e=>e.detail.setRows('#evs',held.map(x=>({Edycja:'#'+x.n,Data:x.d,Miejsce:PL[x.h],Sponsor:PL[x.sp]||'',Zapisani:x.lu||'',Zainteresowani:x.li||'',Sesje:(x.s||[]).map(([n,t])=>n.join(', ')+': '+(t||'?')).join(' | ')}))));
 }
+
+const T=x=>LANG==='en'?trStr(x):x;
+const MAIL='mazoviappc@gmail.com',frm=document.getElementById('frm'),frmBody=document.getElementById('frmBody');
+const FORMS={
+session:{t:'Zgłoś swoją sesję',p:'Wypełnij formularz, a zgłoszenie trafi do organizatorów Mazovia PP Community.',subj:'Zgłoszenie sesji',f:[
+ ['name','Imię i nazwisko','text',1],['email','E-mail','email',1],['li','Profil LinkedIn','url',0],['role','Firma i stanowisko','text',0],
+ ['title','Tytuł sesji','text',1,'w'],['abs','Krótki opis sesji','area',1,'w'],
+ ['len','Długość sesji','select',0,'',['20 minut','30 minut','45 minut','Do ustalenia']],['lng','Język sesji','select',0,'',['Polski','Angielski']],
+ ['when','Preferowany termin','text',0,'w'],['msg','Uwagi','area',0,'w']]},
+partner:{t:'Zostań Partnerem',p:'Wypełnij formularz, a wrócimy z propozycją współpracy.',subj:'Zgłoszenie Partnera',f:[
+ ['org','Firma','text',1],['name','Osoba kontaktowa','text',1],['email','E-mail','email',1],['tel','Telefon','tel',0],
+ ['kind','Forma współpracy','checks',0,'',['Gospodarz spotkania (sala)','Catering','Nagrody i gadżety','Inna']],
+ ['when','Preferowany termin','text',0,'w'],['msg','Wiadomość','area',0,'w']]}};
+function frmOpen(k){const F=FORMS[k];if(!F)return;
+  frmBody.innerHTML=`<h3 id="frmT">${F.t}</h3><p>${F.p}</p><form data-k="${k}" novalidate><div class="frm-g">${F.f.map(([id,lb,ty,rq,w,op])=>{
+    const r=rq?' required':'',st=rq?' *':'';
+    if(ty==='checks')return `<fieldset><legend>${lb}</legend>${op.map(o=>`<label><input type="checkbox" name="${id}" value="${o}"><span>${o}</span></label>`).join('')}</fieldset>`;
+    if(ty==='select')return `<label><span>${lb}</span><select name="${id}">${op.map(o=>`<option>${o}</option>`).join('')}</select></label>`;
+    if(ty==='area')return `<label class="w"><span>${lb}${st}</span><textarea name="${id}"${r}></textarea></label>`;
+    return `<label${w?' class="w"':''}><span>${lb}${st}</span><input type="${ty}" name="${id}"${r} autocomplete="${id==='email'?'email':id==='name'?'name':id==='tel'?'tel':id==='org'?'organization':'off'}"></label>`}).join('')}</div>
+  <div class="frm-f"><small>Wysyłka otworzy Twój program pocztowy z gotową wiadomością. Dane trafią wyłącznie do organizatorów.</small><button type="submit" class="cta">Wyślij zgłoszenie</button></div></form>`;
+  frm.showModal();frm.scrollTop=0}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-form]');if(b){ev.preventDefault();frmOpen(b.dataset.form)}});
+frm.addEventListener('click',ev=>{if(ev.target===frm||ev.target.closest('.x')){frm.close();return}
+  const c=ev.target.closest('[data-copy]');if(c){const ta=frmBody.querySelector('.frm-ok textarea');ta.select();const done=()=>{c.textContent=LANG==='en'?'Copied':'Skopiowano'};try{navigator.clipboard.writeText(ta.value).then(done,()=>{document.execCommand('copy');done()})}catch(e){try{document.execCommand('copy');done()}catch(_){}}}});
+frm.addEventListener('submit',ev=>{ev.preventDefault();const fm=ev.target;if(!fm.reportValidity())return;const F=FORMS[fm.dataset.k],fd=new FormData(fm);
+  const lines=F.f.map(([id,lb])=>{const v=fd.getAll(id).map(x=>T(String(x).trim())).filter(Boolean).join(', ');return v?T(lb)+': '+v:''}).filter(Boolean);
+  const who=(fd.get('org')||fd.get('name')||'').toString().trim(),subj='[Mazovia PP] '+T(F.subj)+(who?' – '+who:''),body=lines.join('\n');
+  const href='mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  frmBody.innerHTML=`<div class="frm-ok"><h3 id="frmT">Jeszcze jeden krok</h3><p>W programie pocztowym otworzyła się gotowa wiadomość. Kliknij w nim „Wyślij”.</p><p>Nic się nie otworzyło? Skopiuj treść i wyślij ją na adres: <b class="to">${MAIL}</b></p><textarea readonly></textarea><div class="acts"><a class="cta" href="${href.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" target="_blank" rel="noopener">Otwórz wiadomość ponownie</a><button type="button" class="cta ghost" data-copy>Kopiuj treść</button></div></div>`;
+  frmBody.querySelector('textarea').value=subj+'\n\n'+body;frm.scrollTop=0;
+  const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
 {let l0='pl';try{l0=new URLSearchParams(location.search).get('lang')||localStorage.getItem('mazovia-lang')||'pl'}catch(e){}if(l0==='en')setLang('en')}
 </script>
 <style>
