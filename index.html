@@ -205,7 +205,7 @@ dialog#frm .x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:40
 .tmc.md .ti{display:none}
 .tmc.xs{padding:4px 6px}.tmc.xs .nm,.tmc.xs .ti{display:none}.tmc.xs .ct{font-size:15px}
 .tm-cap{margin:10px 0 26px;color:var(--mute);font-size:13.5px}
-@media(max-width:700px){.tmap{height:680px}}
+@media(max-width:700px){.tmap{height:740px}}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .topic{padding:18px 20px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;width:100%;display:block;transition:transform .2s,border-color .2s}.topic:hover{transform:translateY(-3px);border-color:#A78BFA}.topic:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .topic .more{display:block;margin-top:12px;font-size:13.5px;color:var(--soft)}.topic:hover .more{color:var(--ink)}
@@ -669,7 +669,7 @@ document.getElementById('tmLead').innerHTML=`<b>${nSes}</b> sesji w <b>${tps.len
 const squarify=(vals,W,H)=>{const tot=vals.reduce((a,b)=>a+b,0),ar=vals.map(v=>v*W*H/tot),out=[];let r={x:0,y:0,w:W,h:H},row=[];const sum=a=>a.reduce((x,y)=>x+y,0),worst=(rw,sd)=>{const sm=sum(rw);return Math.max(sd*sd*Math.max(...rw)/(sm*sm),sm*sm/(sd*sd*Math.min(...rw)))},lay=rw=>{const sm=sum(rw);if(r.w>=r.h){const cw=sm/r.h;let y=r.y;rw.forEach(a=>{out.push({x:r.x,y,w:cw,h:a/cw});y+=a/cw});r={x:r.x+cw,y:r.y,w:r.w-cw,h:r.h}}else{const ch=sm/r.w;let x=r.x;rw.forEach(a=>{out.push({x,y:r.y,w:a/ch,h:ch});x+=a/ch});r={x:r.x,y:r.y+ch,w:r.w,h:r.h-ch}}};
 ar.forEach(a=>{const sd=Math.min(r.w,r.h);if(!row.length||worst([...row,a],sd)<=worst(row,sd))row.push(a);else{lay(row);row=[a]}});if(row.length)lay(row);return out};
 const drawTm=()=>{const W=tm.clientWidth,H=tm.clientHeight;if(!W||!H)return;const cells=squarify(tps.map(([,l])=>l.length),W,H);
-tm.innerHTML=tps.map(([g,l],i)=>{const c=cells[i],hue=268-i*(268-165)/(tps.length-1),cls=c.w<66||c.h<46?'xs':c.w<128||c.h<100?'sm':c.w>230&&c.h>150?'big':c.h<124?'md':'';return `<button type="button" class="tmc ${cls}" data-tp="${esc(g)}" title="${esc(g)}: pokaż sesje" style="left:${c.x/W*100}%;top:${c.y/H*100}%;width:${c.w/W*100}%;height:${c.h/H*100}%;background:linear-gradient(140deg,hsl(${hue} 62% 38%),hsl(${hue} 66% 24%))"><span class="ti">${tIcons(g)}</span><span><span class="nm">${esc(g)}</span><br><span class="ct">${l.length}</span></span></button>`}).join('')};
+tm.innerHTML=tps.map(([g,l],i)=>{const c=cells[i],hue=268-i*(268-165)/(tps.length-1),cls=c.w<66||c.h<46?'xs':c.w<128||c.h<100?'sm':c.w>230&&c.h>150?'big':c.h<124?'md':'';return `<button type="button" class="tmc ${cls}${(cls==='sm'||cls==='xs')&&c.w>1.3*c.h?' wd':''}" data-tp="${esc(g)}" title="${esc(g)}: pokaż sesje" style="left:${c.x/W*100}%;top:${c.y/H*100}%;width:${c.w/W*100}%;height:${c.h/H*100}%;background:linear-gradient(140deg,hsl(${hue} 62% 38%),hsl(${hue} 66% 24%))"><span class="ti">${tIcons(g)}</span><span><span class="nm">${esc(g)}</span><br><span class="ct">${l.length}</span></span></button>`}).join('')};
 drawTm();let tmT;addEventListener('resize',()=>{clearTimeout(tmT);tmT=setTimeout(drawTm,150)});addEventListener('load',drawTm)}
 document.getElementById('topics').innerHTML=tps.map(([g,l])=>`<button type="button" class="topic glass" data-tp="${esc(g)}" title="${esc(g)}: pokaż sesje"><div class="hd"><span class="ti">${tIcons(g)}</span><h3>${esc(g)}</h3><span class="cnt">${l.length}</span></div><div class="bar"><i style="width:${l.length/tmax*100}%"></i></div><span class="more">${l.length} ${sesN(l.length)} · zobacz listę <span aria-hidden="true">→</span></span></button>`).join('');
 
@@ -810,6 +810,13 @@ frm.addEventListener('submit',async ev=>{ev.preventDefault();const fm=ev.target;
 @media(max-width:700px){.tmc{padding:9px 10px}.tmc .nm{font-size:14px}.tmc.big .nm{font-size:18px}.tmc.sm{padding:6px 7px}.tmc.sm .nm{font-size:10.5px}.tmc .ti img{width:22px;height:22px}.tmc.big .ti img{width:30px;height:30px}}
 .tmc.sm .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .trust img.t-softprime{height:46px;max-width:110px}
+.tmc.sm .ti,.tmc.md .ti,.tmc.xs .ti{display:flex;gap:3px;line-height:0;flex:none}
+.tmc.md .ti img{width:20px;height:20px}.tmc.sm .ti img{width:16px;height:16px}.tmc.xs .ti img{width:13px;height:13px}
+.tmc.sm,.tmc.xs{gap:3px;justify-content:flex-start}.tmc.md{gap:4px}
+@media(max-width:700px){.tmc.md .ti img{width:18px;height:18px}.tmc.sm .ti img{width:14px;height:14px}.tmc.xs .ti img{width:12px;height:12px}}
+.tmc.wd .ti{position:absolute;top:6px;right:7px}.tmc.wd>span:last-child{padding-right:20px}
+.tmc.wd .ti:has(img+img)+span{padding-right:36px}
+@media(max-width:420px){.tmc.wd .ti img+img{display:none}.tmc.wd .ti:has(img+img)+span{padding-right:20px}}
 </style>
 </body>
 </html>
