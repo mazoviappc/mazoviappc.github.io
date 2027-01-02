@@ -251,6 +251,7 @@ a.host:hover h3{color:var(--cy)}
 <section class="band" id="gospodarze"><div class="wrap">
   <span class="zone">Gospodarze i sponsorzy</span>
   <h2>Partnerzy wydarzeń</h2><p class="sub">Firmy, które otworzyły dla społeczności swoje biura lub wsparły spotkanie.</p>
+  <div class="psum glass"><div class="psum-n" id="psum"></div><button type="button" class="cta psum-b" data-form="partner">Zostań Partnerem</button></div>
   <div class="hosts" id="hosts"></div>
 </div></section>
 
@@ -553,7 +554,7 @@ const DICT={
 'Do zobaczenia na kolejnych wydarzeniach Mazovia PP Community':'See you at the next Mazovia PP Community events','Dane: Luma, wydarzenia i posty na LinkedIn.':'Data: Luma, LinkedIn events and posts.',
 'zapisanych na Lumie':'registered on Luma','zainteresowanych na LinkedIn':'interested on LinkedIn','brak danych o zapisach':'no registration data','prelegentów':'speakers','sesja':'session','sesje':'sessions','sesji':'sessions',
 'Partnerzy spotkania':'Meetup partners','Gospodarz':'Host','Gospodarz i sponsor':'Host and sponsor','Galeria':'Gallery','Post na LinkedIn ↗':'LinkedIn post ↗','Wydarzenie LinkedIn ↗':'LinkedIn event ↗','Tytuł do uzupełnienia':'Title to be added',
-'Edycja online z zagranicznymi prelegentami':'Online edition with international speakers','Edycja świąteczna':'Christmas edition','Format: 1 pełna sesja i 2 krótsze':'Format: 1 full session and 2 shorter ones','Jubileuszowe #20':'Anniversary #20','Projekty automatyzacji i AI dla firm handlowych i produkcyjnych · Microsoft Power Platform, Greek Trade':'Automation and AI projects for trading and manufacturing companies · Microsoft Power Platform, Greek Trade','Prawie 30 osób online':'Nearly 30 people online','Jubileuszowe #20 · ok. 50 osób na sali':'Anniversary #20 · about 50 people in the room','Ostatnie przed wakacjami':'Last one before the summer break','Pierwsza edycja na Lumie':'First edition on Luma','Pierwsze spotkanie społeczności':'The community’s first meetup','Pierwsze spotkanie w Sii':'First meetup at Sii','Pierwszy meetup po wakacjach':'First meetup after the summer break',
+'Edycja online z zagranicznymi prelegentami':'Online edition with international speakers','Edycja świąteczna':'Christmas edition','Format: 1 pełna sesja i 2 krótsze':'Format: 1 full session and 2 shorter ones','Jubileuszowe #20':'Anniversary #20','firm gościło meetupy':'companies hosted meetups','firm wsparło spotkania':'companies supported meetups','spotkań stacjonarnych':'in-person meetups','Projekty automatyzacji i AI dla firm handlowych i produkcyjnych · Microsoft Power Platform, Greek Trade':'Automation and AI projects for trading and manufacturing companies · Microsoft Power Platform, Greek Trade','Prawie 30 osób online':'Nearly 30 people online','Jubileuszowe #20 · ok. 50 osób na sali':'Anniversary #20 · about 50 people in the room','Ostatnie przed wakacjami':'Last one before the summer break','Pierwsza edycja na Lumie':'First edition on Luma','Pierwsze spotkanie społeczności':'The community’s first meetup','Pierwsze spotkanie w Sii':'First meetup at Sii','Pierwszy meetup po wakacjach':'First meetup after the summer break',
 'Profil na LinkedIn':'LinkedIn profile','Szukaj na LinkedIn':'Search on LinkedIn',
 'Sekcje':'Sections','Szukaj w wydarzeniach':'Search events','Szukaj: prelegent, temat, firma…':'Search: speaker, topic, company…','Zamknij':'Close','Zdjęcie':'Photo','Poprzednie zdjęcie':'Previous photo','Następne zdjęcie':'Next photo',
 'Mazovia Power Platform Community: panorama Warszawy nocą i maskotka Mazovik':'Mazovia Power Platform Community: Warsaw skyline at night and the mascot Mazovik','Mazovik pokazuje kciuk w górę':'Mazovik giving a thumbs up',
@@ -678,6 +679,8 @@ const hc=new Map();held.forEach(e=>{hc.set(e.h,(hc.get(e.h)||[]).concat(e.n))});
 const hl=[...hc].filter(([k])=>k!=='bolek'&&k!=='online').sort((a,b)=>b[1].length-a[1].length);
 const CLI={ms:'https://www.linkedin.com/company/microsoft/',sii:'https://www.linkedin.com/company/sii-polska/',epam:'https://www.linkedin.com/company/epam-systems/',lingaro:'https://www.linkedin.com/company/lingaro/',carlsberg:'https://www.linkedin.com/company/carlsberg-group/',a4c:'https://www.linkedin.com/company/all4cloud/',n7:'https://www.linkedin.com/search/results/companies/?keywords=7N',netwise:'https://www.linkedin.com/search/results/companies/?keywords=Netwise',developico:'https://www.linkedin.com/company/developico-com/',xebia:'https://www.linkedin.com/company/xebia/',pwc:'https://www.linkedin.com/company/pwc-polska/',softprime:'https://www.linkedin.com/company/softprime-spzoo/',bolek:'https://www.linkedin.com/search/results/companies/?keywords=Bolek%20Pub%20%26%20Restaurant'};
 const hcard=(k,cnt,sm)=>{const inner=`${logo(k)}<div><div class="row"><h3>${esc(PL[k])}</h3><b>${cnt}</b></div><small>${sm}</small>${CLI[k]?'<span class="li">LinkedIn ↗</span>':''}</div>`;return CLI[k]?`<a class="host glass" href="${CLI[k]}" title="${esc(PL[k])} na LinkedIn">${inner}</a>`:`<div class="host glass">${inner}</div>`};
+{const sup=new Set(held.flatMap(e=>[e.sp,...(e.sps||[])]).filter(Boolean)),all=new Set([...hostsUsed,...sup]),ons=held.filter(e=>e.h!=='online').length;
+document.getElementById('psum').innerHTML=[[all.size,'Partnerów wydarzeń'],[hostsUsed.size,'firm gościło meetupy'],[sup.size,'firm wsparło spotkania'],[ons,'spotkań stacjonarnych']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}
 document.getElementById('hosts').innerHTML=hl.map(([k,l])=>hcard(k,l.length,l.map(x=>'#'+x).join(', '))).join('')+hcard('a4c',1,'Sponsor #20 (w Microsoft)')+hcard('pwc',1,'Partner #11 (Bolek Pub)')+hcard('softprime',1,'Sponsor #8 (w Microsoft)')+hcard('developico',1,'Partner #1 (w Microsoft)')+hcard('xebia',1,'Partner #1 (w Microsoft)')+hcard('netwise',1,'Partner #14 (w Microsoft)')+(hc.get('online')?hcard('online',hc.get('online').length,'Gospodarz z przymrużeniem oka 😉 · '+hc.get('online').map(x=>'#'+x).join(', ')):'');
 
 // chart
@@ -819,6 +822,13 @@ frm.addEventListener('submit',async ev=>{ev.preventDefault();const fm=ev.target;
 @media(max-width:420px){.tmc.wd .ti img+img{display:none}.tmc.wd .ti:has(img+img)+span{padding-right:20px}}
 .gal button.vd{position:relative}.gal button.vd::after{content:'';position:absolute;inset:0;background:rgba(5,10,35,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2304122e' fill-opacity='.75' stroke='%23fff' stroke-width='1.2'/%3E%3Cpath d='M10 7.5v9l7-4.5z' fill='%23fff'/%3E%3C/svg%3E") center/26px no-repeat}
 dialog#lb video{display:block;max-width:94vw;max-height:88vh;border-radius:12px;background:#000}dialog#lb video[hidden],dialog#lb img[hidden]{display:none}
+.psum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:20px 24px;margin:0 0 20px;border-radius:16px}
+.psum-n{display:grid;grid-template-columns:repeat(4,minmax(0,auto));gap:10px 34px;flex:1 1 420px}
+.psum-n div b{display:block;font:700 clamp(26px,3vw,34px)/1 Montserrat,sans-serif;color:var(--cy);letter-spacing:-.02em}
+.psum-n div span{display:block;margin-top:5px;font-size:13px;line-height:1.3;color:var(--mute)}
+.cta.psum-b{flex:none;background:linear-gradient(120deg,#FFE680,#FFD60A 55%,#F5B800);color:#0A1440;font-size:16px;font-weight:700;padding:14px 26px;border-radius:12px;max-width:none;box-shadow:0 14px 30px -14px rgba(255,214,10,.7)}
+.cta.psum-b:hover,.cta.psum-b:focus-visible{filter:brightness(1.06);outline:2px solid #fff;outline-offset:2px}
+@media(max-width:700px){.psum{padding:18px 16px}.psum-n{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;flex:1 1 100%}.cta.psum-b{width:100%;justify-content:center}}
 </style>
 </body>
 </html>
