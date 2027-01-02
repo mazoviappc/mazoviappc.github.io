@@ -374,7 +374,7 @@ dialog#lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:92
   <p class="missing" id="missing"></p>
   <dialog id="spd" aria-labelledby="spdName"><button type="button" class="x" aria-label="Zamknij">×</button><div id="spdBody"></div></dialog>
   <dialog id="frm" aria-labelledby="frmT"><button type="button" class="x" aria-label="Zamknij">×</button><div class="frm-b" id="frmBody"></div></dialog>
-  <dialog id="lb" aria-label="Zdjęcie"><img alt=""><button type="button" class="x" aria-label="Zamknij">×</button><button type="button" class="nav prev" aria-label="Poprzednie zdjęcie">‹</button><button type="button" class="nav next" aria-label="Następne zdjęcie">›</button><span class="cnt2"></span></dialog>
+  <dialog id="lb" aria-label="Zdjęcie"><img alt=""><video controls playsinline preload="metadata" hidden></video><button type="button" class="x" aria-label="Zamknij">×</button><button type="button" class="nav prev" aria-label="Poprzednie zdjęcie">‹</button><button type="button" class="nav next" aria-label="Następne zdjęcie">›</button><span class="cnt2"></span></dialog>
 </div></section>
 
 <style>
@@ -581,7 +581,7 @@ const RULES=[
 [/^Wspólne zdjęcie uczestników meetupu #(\d+)$/,'Group photo from meetup #$1'],
 [/^Zrzut ekranu z meetupu #(\d+)$/,'Screenshot from meetup #$1'],
 [/^Grafika zapowiedzi meetupu #(\d+)$/,'Announcement graphic for meetup #$1'],
-[/^Powiększ zdjęcie z #(\d+)$/,'Enlarge photo from #$1'],
+[/^Powiększ zdjęcie z #(\d+)$/,'Enlarge photo from #$1'],[/^Odtwórz film z #(\d+)$/,'Play video from #$1'],[/^Wideo: (.+)$/,'Video: $1'],
 [/^Brak wydarzeń dla „(.*)”\. Spróbuj roku, miesiąca, nazwiska, firmy albo tematu\.$/,'No events for “$1”. Try a year, month, name, company or topic.'],
 [/(\d+)–(\d+) tys\./,'$1–$2K'],
 [/, Warszawa$/,', Warsaw']
@@ -631,7 +631,7 @@ const E=[
 {n:21,d:'2026-03-25',t:'17:30',h:'sii',lu:30,u:'https://luma.com/fv0gmxzl',ph:['ph21-0.jpg', 'ph21.jpg', 'ph21a.jpg', 'ph21-1.jpg', 'ph21-2.jpg', 'ph21-3.jpg', 'ph21-4.jpg', 'ph21-5.jpg', 'ph21-6.jpg', 'ph21-7.jpg', 'ph21-8.jpg', 'ph21-9.jpg'],s:[[['Paweł Mazur'],'Low Code is dead. Or is it really? How AI is rebuilding the Power Platform',['AI, Copilot i Copilot Studio','Strategia, adopcja i kariera']],[['Liza Davydovich'],'Extending Power Apps with PCF',['Power Apps','Pro-dev']],[['Mariusz Jaguścik'],'Nietypowy przykład wykorzystania PowerBI Tile w Power Apps, czyli jak radzić sobie z (nie)kochaną delegacją',['Power BI','Power Apps']]],note:'Format: 1 pełna sesja i 2 krótsze'},
 {n:22,d:'2026-04-22',t:'17:30',h:'lingaro',lu:61,u:'https://luma.com/98fblxdq',ph:['ph22-0.jpg', 'ph22-1.jpg', 'ph22.jpg', 'ph22-2.jpg', 'ph22-3.jpg', 'ph22-4.jpg', 'ph22-5.jpg', 'ph22-6.jpg', 'ph22-7.jpg'],s:[[['Marcin Hnat'],'Democratization vs. Control: Finding the Right Balance in Governance',['Governance i ALM']],[['Łukasz Falaciński'],'Automating KSeF in Microsoft 365: a real-world case study & demo',['Integracje','Case study']]]},
 {n:23,d:'2026-05-27',t:'17:30',h:'carlsberg',lu:16,u:'https://luma.com/1lshajjp',img:'ev23.jpg',ph:['ph23-1.jpg', 'ph23-2.jpg', 'ph23-3.jpg', 'ph23-4.jpg', 'ph23-5.jpg', 'ph23-6.jpg', 'ph23-7.jpg', 'ph23-8.jpg', 'ph23-9.jpg'],s:[[['Marcin Ciężak'],'Copilot Studio – Agent, który pamięta…',['AI, Copilot i Copilot Studio']],[['Dawid Szpyra'],'Power BI i Power Apps w symbiozie – raporty w aplikacjach i aplikacje w raportach',['Power BI','Power Apps']]]},
-{n:24,d:'2026-10-22',t:'17:30',h:'epam',lu:44,u:'https://luma.com/wz5ii2ix',post:'https://lnkd.in/p/ehVK4CJa',ph:['ph24-0.jpg','ph24.jpg','ph24-1.jpg','ph24-2.jpg'],img:'ev24.jpg',s:[[['Tomasz Poszytek'],'Power Platform rollout: what to know and why',['Governance i ALM','Strategia, adopcja i kariera']],[['Sergii Syvokon','Sergei Borenkov'],'Power Platform AI powered development',['AI, Copilot i Copilot Studio','Pro-dev']]]},
+{n:24,d:'2026-10-22',t:'17:30',h:'epam',lu:44,u:'https://luma.com/wz5ii2ix',post:'https://lnkd.in/p/ehVK4CJa',ph:['ph24-0.jpg','ph24.jpg','ph24-1.jpg','ph24-2.jpg'],vid:['v24.mp4'],note:'Wideo: Maciej Pogoda',img:'ev24.jpg',s:[[['Tomasz Poszytek'],'Power Platform rollout: what to know and why',['Governance i ALM','Strategia, adopcja i kariera']],[['Sergii Syvokon','Sergei Borenkov'],'Power Platform AI powered development',['AI, Copilot i Copilot Studio','Pro-dev']]]},
 {n:25,d:'2026-11-25',t:'17:30',h:'sii',lu:34,u:'https://luma.com/cctfmrmh',img:'ev25.jpg',ph:['ph25.jpg','ph25-1.jpg','ph25-2.jpg','ph25-3.jpg','ph25-4.jpg','ph25-5.jpg','ph25-6.jpg'],s:[[['Magdalena Kączkowska'],'Customer Conversation Harness and Contact Center Intelligence: Copilot Studio AI Agents for Customer Engagement',['AI, Copilot i Copilot Studio','Dynamics 365 Contact Center']],[['Jakub Nowakowski'],'Ten agent mógł być mailem, czyli kiedy nie potrzebujesz agenta AI',['AI, Copilot i Copilot Studio','Strategia, adopcja i kariera']]]},
 {n:26,d:'2026-12-08',li:87,t:'18:00',h:'epam',lu:24,u:'https://luma.com/dduy0xve',post:'https://www.linkedin.com/feed/update/urn:li:activity:7536367505276305408/',ph:['ph26.jpg'],s:[[['Magdalena Kączkowska'],'„Hello, AI speaking” – Teams Phone Agent: od recepcji w Teams po Dynamics 365 Contact Center',['AI, Copilot i Copilot Studio','Dynamics 365 Contact Center']],[['Tomasz Poszytek'],'Copilot Computer Use – what it is, when to use it, and how it compares to traditional RPA',['AI, Copilot i Copilot Studio','Power Automate']]]}
 ];
@@ -702,7 +702,7 @@ const card=e=>{
   <div class="evb">
     <div><div class="lbl">Partnerzy spotkania</div><div class="partners">${e.sp&&e.sp!==e.h?prt(e.sp,'Sponsor'):''}${(e.sps||[]).map(k=>prt(k,'Partner')).join('')}${e.h==='bolek'?'':prt(e.h,e.h==='online'?'Format':e.sp===e.h?'Gospodarz i sponsor':'Gospodarz')}</div></div>
     <div><div class="lbl">Agenda</div>${sess?`<ul class="ses">${sess}</ul>`:'<p style="color:var(--mute);margin:0;font-size:14px">Agenda do uzupełnienia</p>'}</div>
-    ${rest.length?`<div><div class="lbl">Galeria</div><div class="gal">${rest.map(f=>`<button type="button" data-big="img/${f}" aria-label="Powiększ zdjęcie z #${e.n}"><img src="img/${f}" alt="" loading="lazy"></button>`).join('')}</div></div>`:''}
+    ${rest.length||(e.vid||[]).length?`<div><div class="lbl">Galeria</div><div class="gal">${(e.vid||[]).map(f=>`<button type="button" class="vd" data-big="img/${f}" aria-label="Odtwórz film z #${e.n}"><img src="img/${f.replace('.mp4','.jpg')}" alt="" loading="lazy"></button>`).join('')}${rest.map(f=>`<button type="button" data-big="img/${f}" aria-label="Powiększ zdjęcie z #${e.n}"><img src="img/${f}" alt="" loading="lazy"></button>`).join('')}</div></div>`:''}
     <div class="foot">${e.note?`<span class="note">${esc(e.note)}</span>`:'<span class="note"></span>'}${e.u?`<a href="${e.u}">Luma ↗</a>`:''}${e.lk?`<a href="${e.lk}">Wydarzenie LinkedIn ↗</a>`:''}${e.post?`<a href="${e.post}">Post na LinkedIn ↗</a>`:''}</div>
   </div></article>`;
 };
@@ -737,9 +737,9 @@ function tpOpen(g){const l=(tp.get(g)||[]).slice().sort((a,b)=>a.n-b.n);if(!l.le
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-sp]');if(a){ev.preventDefault();if(spd.open)spd.close();spOpen(a.dataset.sp);return}const t=ev.target.closest('[data-tp]');if(t){ev.preventDefault();tpOpen(t.dataset.tp)}});
 spd.addEventListener('click',ev=>{if(ev.target===spd||ev.target.closest('.x')){spd.close();return}const j=ev.target.closest('[data-ev]');if(j){ev.preventDefault();spd.close();const q=document.getElementById('q');if(q.value){q.value='';q.dispatchEvent(new Event('input'))}const c=document.getElementById('ev-'+j.dataset.ev);if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}});
 let lbSet=[],lbI=0;
-function lbShow(i){lbI=(i+lbSet.length)%lbSet.length;lb.querySelector('img').src=lbSet[lbI];const m=lbSet.length>1;lb.querySelectorAll('.nav').forEach(b=>b.hidden=!m);const c=lb.querySelector('.cnt2');c.hidden=!m;c.textContent=(lbI+1)+' / '+lbSet.length}
+function lbShow(i){lbI=(i+lbSet.length)%lbSet.length;const u=lbSet[lbI],im=lb.querySelector('img'),vd=lb.querySelector('video'),isV=/\.mp4$/.test(u);vd.pause();im.hidden=isV;vd.hidden=!isV;if(isV){vd.poster=u.replace('.mp4','.jpg');vd.src=u;vd.play().catch(()=>{})}else{vd.removeAttribute('src');im.src=u}const m=lbSet.length>1;lb.querySelectorAll('.nav').forEach(b=>b.hidden=!m);const c=lb.querySelector('.cnt2');c.hidden=!m;c.textContent=(lbI+1)+' / '+lbSet.length}
 evs.addEventListener('click',ev=>{const t=ev.target.closest('[data-big]');if(!t)return;const all=[...t.closest('.ev').querySelectorAll('[data-big]')].map(x=>x.dataset.big);lbSet=[...new Set(all)];lbShow(lbSet.indexOf(t.dataset.big));lb.showModal()});
-lb.addEventListener('click',ev=>{const n=ev.target.closest('.nav');if(n){ev.stopPropagation();lbShow(lbI+(n.classList.contains('next')?1:-1));return}lb.close()});
+lb.addEventListener('click',ev=>{const n=ev.target.closest('.nav');if(n){ev.stopPropagation();lbShow(lbI+(n.classList.contains('next')?1:-1));return}if(ev.target.closest('video'))return;lb.close()});lb.addEventListener('close',()=>{const v=lb.querySelector('video');v.pause();v.removeAttribute('src');v.load()});
 lb.addEventListener('keydown',ev=>{if(lbSet.length<2)return;if(ev.key==='ArrowRight'){ev.preventDefault();lbShow(lbI+1)}if(ev.key==='ArrowLeft'){ev.preventDefault();lbShow(lbI-1)}});
 let lbX=null;lb.addEventListener('touchstart',ev=>{lbX=ev.touches[0].clientX},{passive:true});lb.addEventListener('touchend',ev=>{if(lbX===null||lbSet.length<2)return;const d=ev.changedTouches[0].clientX-lbX;lbX=null;if(Math.abs(d)>50)lbShow(lbI+(d<0?1:-1))},{passive:true});
 addEventListener('claude:export',e=>e.detail.setRows('#evs',held.map(x=>({Edycja:'#'+x.n,Data:x.d,Miejsce:PL[x.h],Sponsor:PL[x.sp]||'',Zapisani:x.lu||'',Zainteresowani:x.li||'',Sesje:(x.s||[]).map(([n,t])=>n.join(', ')+': '+(t||'?')).join(' | ')}))));
@@ -817,6 +817,8 @@ frm.addEventListener('submit',async ev=>{ev.preventDefault();const fm=ev.target;
 .tmc.wd .ti{position:absolute;top:6px;right:7px}.tmc.wd>span:last-child{padding-right:20px}
 .tmc.wd .ti:has(img+img)+span{padding-right:36px}
 @media(max-width:420px){.tmc.wd .ti img+img{display:none}.tmc.wd .ti:has(img+img)+span{padding-right:20px}}
+.gal button.vd{position:relative}.gal button.vd::after{content:'';position:absolute;inset:0;background:rgba(5,10,35,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%2304122e' fill-opacity='.75' stroke='%23fff' stroke-width='1.2'/%3E%3Cpath d='M10 7.5v9l7-4.5z' fill='%23fff'/%3E%3C/svg%3E") center/26px no-repeat}
+dialog#lb video{display:block;max-width:94vw;max-height:88vh;border-radius:12px;background:#000}dialog#lb video[hidden],dialog#lb img[hidden]{display:none}
 </style>
 </body>
 </html>
